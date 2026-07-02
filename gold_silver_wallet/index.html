@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Mobile Gold & Silver Wallet</title>
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js library for graphics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Center Smartphone Mockup Frame -->
+    <div class="phone-frame">
+        <div class="phone-screen">
+            
+            <!-- Mock Status Bar -->
+            <div class="status-bar">
+                <div class="status-time">09:41</div>
+                <div class="status-icons">
+                    <!-- Signal SVG -->
+                    <svg viewBox="0 0 24 24" width="13" height="13">
+                        <path d="M2 22h20V2L2 22z" fill="currentColor"/>
+                    </svg>
+                    <!-- Wifi SVG -->
+                    <svg viewBox="0 0 24 24" width="13" height="13">
+                        <path d="M12 21l-12-12a17 17 0 0 1 24 0l-12 12z" fill="currentColor"/>
+                    </svg>
+                    <!-- Battery SVG -->
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <rect x="2" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <rect x="5" y="9" width="11" height="6" fill="currentColor"/>
+                        <path d="M21 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24">
+                            <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5" fill="none" stroke="white" stroke-width="1.5"/>
+                            <polygon points="12,6 18,10 18,14 12,18 6,14 6,10" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">AURA</span>
+                </div>
+                <div class="header-actions">
+                    <div class="notification-bell" onclick="showNotificationToast('Simulated market updates active.', 'info')">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <div class="bell-badge"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable App Screen Content -->
+            <main class="app-content">
+
+                <!-- VIEW: DASHBOARD (HOME) -->
+                <div class="view-panel active" id="view-dashboard">
+                    <!-- Premium Portfolio Card -->
+                    <div class="glass-card portfolio-total-card">
+                        <div class="portfolio-val-header">
+                            <div>
+                                <span class="val-title">Total Portfolio Value</span>
+                                <div class="portfolio-val-amount" id="portfolio-total-val">$5,800.00</div>
+                            </div>
+                            <div class="trend-badge trend-up" id="portfolio-trend">
+                                <svg width="10" height="10" viewBox="0 0 24 24" stroke-width="3.5" stroke="currentColor" fill="none">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                                <span id="portfolio-trend-val">+0.12%</span>
+                            </div>
+                        </div>
+                        <div class="portfolio-breakdown">
+                            <div class="breakdown-item">
+                                <div class="dot-indicator dot-gold"></div>
+                                <span>Gold: <b id="breakdown-gold-pct">15%</b></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="dot-indicator dot-silver"></div>
+                                <span>Silver: <b id="breakdown-silver-pct">2%</b></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="dot-indicator dot-cash"></div>
+                                <span>Cash: <b id="breakdown-cash-pct">83%</b></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Row -->
+                    <div class="quick-actions-row">
+                        <div class="action-btn-wrapper" onclick="switchView('marketplace'); selectTradeMetal('gold'); setTradeMode('buy');">
+                            <div class="action-circle">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                            <span class="action-label">Buy</span>
+                        </div>
+                        <div class="action-btn-wrapper" onclick="switchView('marketplace'); selectTradeMetal('gold'); setTradeMode('sell');">
+                            <div class="action-circle">
+                                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                            <span class="action-label">Sell</span>
+                        </div>
+                        <div class="action-btn-wrapper" onclick="switchView('shop')">
+                            <div class="action-circle">
+                                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                            <span class="action-label">Redeem</span>
+                        </div>
+                        <div class="action-btn-wrapper" onclick="switchView('wallet')">
+                            <div class="action-circle">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                            </div>
+                            <span class="action-label">Deposit</span>
+                        </div>
+                    </div>
+
+                    <!-- Gold & Silver Balances Grid -->
+                    <div class="metal-cards-row">
+                        <!-- Gold Balance Card -->
+                        <div class="glass-card asset-card gold-card">
+                            <div class="asset-header">
+                                <div class="asset-type">
+                                    <div class="asset-icon-wrapper">
+                                        <svg viewBox="0 0 24 24">
+                                            <polygon points="12,2 2,7 12,12 22,7" />
+                                            <polygon points="2,17 12,22 22,17" opacity="0.8" />
+                                            <polygon points="2,12 12,17 22,12" opacity="0.6" />
+                                        </svg>
+                                    </div>
+                                    <span class="asset-name">Gold</span>
+                                </div>
+                                <div class="live-badge">
+                                    <div class="live-dot"></div>
+                                    LIVE
+                                </div>
+                            </div>
+                            <div class="asset-qty"><span id="gold-balance-qty">12.500</span> <span class="asset-qty-unit">g</span></div>
+                            <div class="asset-value" id="gold-balance-value">$906.25</div>
+                            <div class="balance-meter">
+                                <div class="balance-fill gold-fill" id="gold-meter-fill"></div>
+                            </div>
+                            <div class="rate-ticker">
+                                <span class="rate-label">Rate/g</span>
+                                <span class="rate-value" id="gold-rate-ticker">$72.50</span>
+                            </div>
+                        </div>
+
+                        <!-- Silver Balance Card -->
+                        <div class="glass-card asset-card silver-card">
+                            <div class="asset-header">
+                                <div class="asset-type">
+                                    <div class="asset-icon-wrapper">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="2" y="7" width="20" height="10" rx="2" />
+                                            <line x1="6" y1="12" x2="18" y2="12" stroke="currentColor" stroke-width="2" />
+                                        </svg>
+                                    </div>
+                                    <span class="asset-name">Silver</span>
+                                </div>
+                                <div class="live-badge">
+                                    <div class="live-dot"></div>
+                                    LIVE
+                                </div>
+                            </div>
+                            <div class="asset-qty"><span id="silver-balance-qty">120.000</span> <span class="asset-qty-unit">g</span></div>
+                            <div class="asset-value" id="silver-balance-value">$110.40</div>
+                            <div class="balance-meter">
+                                <div class="balance-fill silver-fill" id="silver-meter-fill"></div>
+                            </div>
+                            <div class="rate-ticker">
+                                <span class="rate-label">Rate/g</span>
+                                <span class="rate-value" id="silver-rate-ticker">$0.92</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Chart -->
+                    <div class="glass-card chart-card">
+                        <div class="chart-header">
+                            <span class="asset-name">Market Trends</span>
+                            <div class="chart-tabs">
+                                <button class="chart-tab-btn active gold-btn" onclick="toggleChartAsset('gold', this)">Gold</button>
+                                <button class="chart-tab-btn silver-btn" onclick="toggleChartAsset('silver', this)">Silver</button>
+                            </div>
+                        </div>
+                        <div class="canvas-container">
+                            <canvas id="marketChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="glass-card">
+                        <div class="card-title-container">
+                            <span class="asset-name">Recent Activity</span>
+                            <a href="#" class="view-all-btn" onclick="switchView('orders'); return false;">Deliveries</a>
+                        </div>
+                        <div class="transaction-list" id="recent-transactions-list">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: MARKETPLACE -->
+                <div class="view-panel" id="view-marketplace">
+                    <div class="glass-card" style="margin-bottom: 12px;">
+                        <div class="trade-tabs">
+                            <button class="trade-tab-btn active buy-active" id="trade-buy-tab" onclick="setTradeMode('buy')">BUY</button>
+                            <button class="trade-tab-btn sell-active" id="trade-sell-tab" onclick="setTradeMode('sell')">SELL</button>
+                        </div>
+
+                        <div class="metal-selector">
+                            <div class="metal-option-card active gold-selected" id="metal-opt-gold" onclick="selectTradeMetal('gold')">
+                                <div class="metal-option-name">GOLD (Au)</div>
+                                <div class="metal-option-rate" id="trade-gold-rate">$72.50/g</div>
+                            </div>
+                            <div class="metal-option-card silver-selected" id="metal-opt-silver" onclick="selectTradeMetal('silver')">
+                                <div class="metal-option-name">SILVER (Ag)</div>
+                                <div class="metal-option-rate" id="trade-silver-rate">$0.92/g</div>
+                            </div>
+                        </div>
+
+                        <div class="trade-input-group">
+                            <div class="trade-input-label">
+                                <span>Amount to Trade</span>
+                                <span id="trade-avail-limit" style="font-size:9.5px; color:var(--text-secondary);">Avail: $5,000.00</span>
+                            </div>
+                            <div class="trade-input-wrapper">
+                                <input type="number" step="any" min="0.001" placeholder="0.00" class="trade-input" id="trade-amount-input" oninput="calculateTradeBreakdown()">
+                                <span class="trade-input-unit" id="trade-unit-label">Grams (g)</span>
+                            </div>
+                        </div>
+
+                        <div class="trade-presets">
+                            <button class="preset-btn" onclick="applyTradePreset(0.1)">10%</button>
+                            <button class="preset-btn" onclick="applyTradePreset(0.25)">25%</button>
+                            <button class="preset-btn" onclick="applyTradePreset(0.5)">50%</button>
+                            <button class="preset-btn" onclick="applyTradePreset(1.0)">100%</button>
+                        </div>
+
+                        <div class="trade-breakdown-details">
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Rate/g</span>
+                                <span class="breakdown-value" id="breakdown-rate">$72.50</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Subtotal</span>
+                                <span class="breakdown-value" id="breakdown-subtotal">$0.00</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="breakdown-label">Processing Fee (0.5%)</span>
+                                <span class="breakdown-value" id="breakdown-fee">$0.00</span>
+                            </div>
+                            <div class="breakdown-row total-row">
+                                <span class="breakdown-label" id="breakdown-total-label">Total Cost</span>
+                                <span class="breakdown-value" id="breakdown-total">$0.00</span>
+                            </div>
+                        </div>
+
+                        <button class="trade-btn btn-buy" id="trade-action-btn" onclick="executeTrade()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span id="trade-action-text">Buy Gold</span>
+                        </button>
+                    </div>
+
+                    <div style="font-size:11px; color:var(--text-secondary); line-height:1.4; padding:0 8px;">
+                        ℹ️ <b>Instant Liquidation</b>: You may sell your accumulated gold or silver back into cash instantly. Cash balances are stored securely in your virtual checking account.
+                    </div>
+                </div>
+
+                <!-- VIEW: REDEEM SHOP -->
+                <div class="view-panel" id="view-shop">
+                    <div class="shop-filter-bar">
+                        <div class="filter-tabs">
+                            <button class="filter-btn active" id="filter-all" onclick="filterShop('all')">All</button>
+                            <button class="filter-btn" id="filter-gold" onclick="filterShop('gold')">Gold</button>
+                            <button class="filter-btn" id="filter-silver" onclick="filterShop('silver')">Silver</button>
+                        </div>
+                        <div style="font-size: 10px; color: var(--text-muted);">
+                            Au: <span id="shop-gold-avail" style="color: var(--gold-secondary); font-weight: 700;">12.500g</span> | Ag: <span id="shop-silver-avail" style="color: var(--text-primary); font-weight: 700;">120.000g</span>
+                        </div>
+                    </div>
+
+                    <!-- Products Feed -->
+                    <div class="shop-grid" id="shop-products-grid">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- VIEW: CASH WALLET -->
+                <div class="view-panel" id="view-wallet">
+                    <!-- Visa Credit Card Mockup -->
+                    <div class="glass-card wallet-balance-card">
+                        <div class="wallet-card-header">
+                            <span class="val-title" style="color: white; opacity: 0.9;">Checking Account</span>
+                            <div class="wallet-chip"></div>
+                        </div>
+                        <div class="portfolio-val-amount" style="color: white; font-size: 26px; margin: 8px 0 2px 0;" id="wallet-cash-amount">$5,000.00</div>
+                        <div class="wallet-card-number">•••• •••• •••• 8849</div>
+                        <div class="wallet-card-holder-row">
+                            <div>
+                                <div class="val-title" style="color: rgba(255,255,255,0.6); font-size:7px;">Cardholder</div>
+                                <div class="wallet-holder-name">John Doe</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="val-title" style="color: rgba(255,255,255,0.6); font-size:7px;">Expires</div>
+                                <div class="wallet-holder-name">09/30</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cash Action Tabs -->
+                    <div class="glass-card">
+                        <div class="action-tabs">
+                            <button class="action-tab-btn active" id="wallet-dep-tab" onclick="setWalletMode('deposit')">DEPOSIT</button>
+                            <button class="action-tab-btn" id="wallet-wd-tab" onclick="setWalletMode('withdraw')">WITHDRAW</button>
+                        </div>
+
+                        <div>
+                            <label class="modal-label" id="wallet-action-label">Deposit Amount (USD)</label>
+                            <input type="number" min="1" max="100000" placeholder="$0.00" class="wallet-input-field" id="wallet-amount-input">
+                            
+                            <button class="wallet-submit-btn" id="wallet-submit-btn" onclick="executeWalletAction()">Add Funds</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: REDEMPTIONS ORDERS -->
+                <div class="view-panel" id="view-orders">
+                    <div class="glass-card">
+                        <div class="card-title-container" style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 12px;">
+                            <span class="asset-name">Redemption Orders</span>
+                            <span style="font-size: 10px; color: var(--text-muted);" id="orders-count-label">0 Shipments</span>
+                        </div>
+                        
+                        <div class="orders-table-container">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID & Date</th>
+                                        <th>Product</th>
+                                        <th>Weight</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Bottom Navigation Bar -->
+            <nav class="bottom-nav">
+                <a class="nav-tab active" data-view="dashboard">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                    Home
+                </a>
+                <a class="nav-tab" data-view="marketplace">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    Trade
+                </a>
+                <a class="nav-tab" data-view="shop">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    Shop
+                </a>
+                <a class="nav-tab" data-view="wallet">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                    </svg>
+                    Wallet
+                </a>
+                <a class="nav-tab" data-view="orders">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    Orders
+                </a>
+            </nav>
+
+            <!-- Bottom Swipe/Home Indicator Mockup -->
+            <div class="home-indicator"></div>
+
+            <!-- Toast Notifications Area -->
+            <div class="toast-container" id="toast-container"></div>
+
+            <!-- SLIDE-UP CHECKOUT BOTTOM SHEET -->
+            <div class="bottom-sheet-overlay" id="checkout-modal">
+                <div class="bottom-sheet-content">
+                    <div class="drag-handle"></div>
+                    <button class="modal-close-btn" onclick="closeCheckoutModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                    <h3 class="modal-title" id="checkout-title">Redeem Item</h3>
+                    
+                    <!-- Checkout Steps Dots -->
+                    <div class="checkout-steps">
+                        <div class="checkout-step-indicator active" id="step-dot-1">1</div>
+                        <div class="checkout-step-indicator" id="step-dot-2">2</div>
+                        <div class="checkout-step-indicator" id="step-dot-3">3</div>
+                    </div>
+
+                    <!-- STEP 1: Consignee & Shipping Details -->
+                    <div class="checkout-view-step active" id="checkout-step-1">
+                        <div style="margin-bottom: 12px;">
+                            <label class="modal-label">Recipient Name</label>
+                            <input type="text" class="modal-input" id="shipping-name" placeholder="John Doe">
+                            
+                            <label class="modal-label">Delivery Address</label>
+                            <textarea class="modal-input modal-textarea" id="shipping-address" placeholder="123 Financial Avenue, New York, NY 10005"></textarea>
+
+                            <label class="modal-label">Phone Contact</label>
+                            <input type="text" class="modal-input" id="shipping-phone" placeholder="+1 (555) 019-2834">
+                        </div>
+                        <div class="modal-footer-btns">
+                            <button class="modal-btn" onclick="closeCheckoutModal()">Cancel</button>
+                            <button class="modal-btn btn-primary" onclick="proceedToCheckoutStep2()">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Checkout Confirmation Invoice -->
+                    <div class="checkout-view-step" id="checkout-step-2">
+                        <div class="order-summary-box">
+                            <div class="summary-item">
+                                <span class="breakdown-label">Selected Item:</span>
+                                <span class="breakdown-value" id="summary-product-name">Product Name</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="breakdown-label">Redemption Weight:</span>
+                                <span class="breakdown-value" id="summary-product-weight">0.0g</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="breakdown-label">Available Balance:</span>
+                                <span class="breakdown-value" id="summary-user-balance">0.0g</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="breakdown-label">Post-Redeem Balance:</span>
+                                <span class="breakdown-value" id="summary-user-remaining">0.0g</span>
+                            </div>
+                        </div>
+                        <div style="font-size: 10px; color: var(--text-muted); line-height: 1.4; margin-bottom: 16px;">
+                            ⚠️ Confirming debits the required weight from your vault balances. Shipments launch in 24 hrs.
+                        </div>
+                        <div class="modal-footer-btns">
+                            <button class="modal-btn" onclick="goBackToCheckoutStep1()">Back</button>
+                            <button class="modal-btn btn-primary" id="confirm-redeem-btn" onclick="executeRedemption()">Confirm & Redeem</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Success Celebration In-App card -->
+                    <div class="checkout-view-step" id="checkout-step-3">
+                        <div class="success-checkout-container">
+                            <div class="success-icon-animation">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <h4 class="success-checkout-title">Redeemed Successfully!</h4>
+                            <p class="success-checkout-desc" id="success-checkout-message">
+                                Your physical delivery order has been logged in the system.
+                            </p>
+                        </div>
+                        <div class="modal-footer-btns">
+                            <button class="modal-btn btn-primary" style="flex: 1;" onclick="closeCheckoutModal()">Close Drawer</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>

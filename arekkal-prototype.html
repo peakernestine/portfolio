@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arekkal · Heritage Gold &amp; Silver — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  /* Silk midnight palette */
+  --silk-deep:    #02152B;
+  --silk-base:    #053060;
+  --silk-mid:     #0A3D6E;
+  --silk-light:   #0F4E80;
+  --silk-sheen:   #6EAFD7;
+
+  /* Reserve Gold (refined) */
+  --g-50:  #FBEFC9;
+  --g-100: #F5E2A5;
+  --g-200: #ECCF7C;
+  --g-300: #DDB962;
+  --g-400: #C9A24A;
+  --g-500: #B58A35;
+  --g-600: #8B6E2A;
+  --g-700: #5C4716;
+  --g-800: #3A2D0E;
+
+  /* Marble */
+  --m-1: #FCFBF8;
+  --m-2: #F5F2EA;
+  --m-3: #ECE7DA;
+  --m-vein: #C9C3B3;
+  --m-ink: #16192A;
+  --m-text: #424657;
+  --m-muted: #888679;
+  --m-soft: #BFBCB2;
+
+  /* Silver (existing — for icons/glyphs) */
+  --s-100: #F8F9FA;
+  --s-300: #DCDEE2;
+  --s-500: #A5A8B0;
+  --s-700: #5E6168;
+
+  /* Chrome / brushed silver (for Silver tab theme) */
+  --sv-50:  #FFFFFF;
+  --sv-100: #F1F4F8;
+  --sv-200: #DEE3EB;
+  --sv-300: #C0C7D2;
+  --sv-400: #A0A8B5;
+  --sv-500: #7E869A;
+  --sv-600: #5E677A;
+  --sv-700: #424A5C;
+  --sv-800: #2A3142;
+
+  --hl: rgba(221,185,98,0.18);
+  --hl-strong: rgba(221,185,98,0.42);
+  --hl-marble: rgba(80,60,20,0.10);
+
+  --success: #1F8A4C;
+  --danger:  #B85A32;
+
+  /* Type — Source Sans Pro (3) throughout */
+  --sans: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+  --el-1: 0 1px 2px rgba(2,21,43,0.06), 0 4px 12px rgba(2,21,43,0.05);
+  --el-2: 0 2px 6px rgba(2,21,43,0.08), 0 10px 24px rgba(2,21,43,0.10);
+  --el-3: 0 6px 16px rgba(2,21,43,0.12), 0 18px 40px rgba(2,21,43,0.18);
+  --el-gold: 0 10px 28px -6px rgba(181,138,53,0.45), inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 5px rgba(0,0,0,0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  font-family: var(--sans);
+  color: #ECE7DA;
+  background: #02060F;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 1;
+  letter-spacing: -0.005em;
+}
+body {
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(221,185,98,0.08), transparent 60%),
+    radial-gradient(800px 700px at -10% 30%, rgba(15,78,128,0.55), transparent 60%),
+    linear-gradient(180deg, #02060F 0%, #02152B 40%, #021F38 100%);
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* ===================== LAYOUT ===================== */
+.stage {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 48px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .stage { grid-template-columns: 1fr; gap: 24px; padding: 24px 16px 60px; }
+  .stage > aside { display: none; }
+}
+
+/* ===================== SIDEBAR ===================== */
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+.crest-mark {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--g-50), var(--g-300) 50%, var(--g-700) 100%);
+  display: grid; place-items: center;
+  box-shadow:
+    0 8px 18px -4px rgba(221,185,98,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 -3px 6px rgba(0,0,0,0.18);
+  position: relative;
+}
+.crest-mark::after {
+  content: ''; position: absolute; inset: 4px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+}
+.crest-mark span {
+  font-family: var(--sans); font-weight: 900; font-size: 20px;
+  color: #2E2206; letter-spacing: -0.04em;
+}
+.brand-name {
+  font-family: var(--sans); font-weight: 700;
+  letter-spacing: 0.28em; color: #ECE7DA; font-size: 13px;
+}
+.brand-tag {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 12px; letter-spacing: 0.02em;
+  color: var(--g-300); margin-top: 4px;
+}
+
+.section-label {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 10.5px; letter-spacing: 0.28em;
+  color: #888679; text-transform: uppercase;
+  margin: 28px 0 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: ''; flex: 0 0 28px; height: 1px;
+  background: var(--g-500); opacity: 0.5;
+}
+
+.screen-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.screen-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 14px; border-radius: 12px;
+  font-family: var(--sans); font-weight: 500;
+  font-size: 14.5px; color: #BAB6AC;
+  cursor: pointer;
+  transition: all 0.28s cubic-bezier(.2,.7,.2,1);
+  border: 1px solid transparent;
+}
+.screen-item:hover { color: #ECE7DA; background: rgba(15,78,128,0.32); }
+.screen-item.is-active {
+  background: linear-gradient(180deg, rgba(15,78,128,0.5), rgba(5,48,96,0.45));
+  border-color: var(--hl);
+  color: #ECE7DA;
+}
+.screen-item.is-active .screen-num {
+  color: var(--g-200); border-color: var(--g-500);
+  background: rgba(221,185,98,0.10);
+}
+.screen-num {
+  font-family: var(--sans); font-weight: 600;
+  width: 28px; height: 28px; border-radius: 8px;
+  border: 1px solid var(--hl);
+  display: grid; place-items: center;
+  font-size: 10.5px; color: #888679;
+  letter-spacing: 0.04em;
+}
+
+.hint-card {
+  margin-top: 36px; padding: 22px;
+  border: 1px solid var(--hl);
+  background: linear-gradient(180deg, rgba(15,78,128,0.32), rgba(5,48,96,0.25));
+  border-radius: 14px;
+  position: relative;
+}
+.hint-card::before {
+  content: '"'; position: absolute; top: -24px; left: 14px;
+  font-family: 'Georgia', serif; font-style: italic; font-weight: 700;
+  font-size: 72px; color: var(--g-400); line-height: 1;
+}
+.hint-card h4 {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 17px; color: #ECE7DA; margin-bottom: 8px;
+  letter-spacing: -0.015em;
+}
+.hint-card h4 em {
+  color: var(--g-200); font-style: italic; font-weight: 600;
+}
+.hint-card p {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 13px; line-height: 1.55; color: #BAB6AC;
+}
+
+.aside-foot {
+  margin-top: 28px; padding-top: 22px;
+  border-top: 1px solid var(--hl);
+  font-family: var(--sans); font-weight: 600;
+  font-size: 10.5px; letter-spacing: 0.24em;
+  color: #888679; text-transform: uppercase;
+  line-height: 1.8;
+}
+.aside-foot span {
+  display: block; margin-top: 4px;
+  font-family: var(--sans); font-weight: 500;
+  font-size: 13px; color: #ECE7DA;
+  letter-spacing: 0; text-transform: none;
+}
+
+/* ===================== PHONE ===================== */
+.phone-wrap { display: flex; justify-content: center; position: sticky; top: 40px; }
+.phone {
+  width: 390px; height: 800px;
+  background: #02050D;
+  border-radius: 56px;
+  padding: 12px;
+  box-shadow:
+    0 50px 100px -20px rgba(0,0,0,0.65),
+    0 14px 36px rgba(0,0,0,0.4),
+    inset 0 0 0 1px rgba(221,185,98,0.10);
+  position: relative;
+}
+.phone::before, .phone::after {
+  content: ''; position: absolute;
+  background: #02050D; border-radius: 4px;
+}
+.phone::before { left: -2px; top: 100px; width: 3px; height: 30px; }
+.phone::after  { left: -2px; top: 160px; width: 3px; height: 50px; }
+
+.phone-screen {
+  width: 100%; height: 100%;
+  border-radius: 46px;
+  overflow: hidden;
+  position: relative;
+  background: var(--silk-deep);
+}
+.island {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 32px; background: #000;
+  border-radius: 18px; z-index: 20;
+}
+
+/* ===================== APP SHELL ===================== */
+.app {
+  width: 100%; height: 100%;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: none;
+  background: var(--m-1);
+}
+.app::-webkit-scrollbar { display: none; }
+
+.status-bar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 15;
+  height: 54px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0 28px 6px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 14px; letter-spacing: -0.01em;
+  color: #ECE7DA;
+  pointer-events: none;
+}
+.status-bar .right { display: flex; align-items: center; gap: 6px; }
+
+.screen { display: none; min-height: 100%; padding-bottom: 110px; }
+.screen.is-active { display: block; }
+
+/* ===================== FLOATING TAB BAR ===================== */
+.tabbar {
+  position: absolute; bottom: 16px; left: 18px; right: 18px;
+  height: 66px;
+  background: linear-gradient(180deg, rgba(252,251,248,0.94), rgba(245,242,234,0.88));
+  border: 1px solid rgba(80,60,20,0.10);
+  border-radius: 999px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 0 14px;
+  box-shadow:
+    0 22px 50px rgba(2,21,43,0.32),
+    0 6px 14px rgba(2,21,43,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.7);
+  z-index: 12;
+}
+.tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  color: var(--m-muted);
+  font-family: var(--sans); font-weight: 600;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  position: relative; transition: color 0.3s ease;
+}
+.tab svg { width: 20px; height: 20px; stroke: var(--m-muted); fill: none; stroke-width: 1.5; transition: stroke 0.3s ease; }
+.tab.is-active { color: var(--g-700); }
+.tab.is-active svg { stroke: var(--g-600); }
+.tab.is-active::before {
+  content: ''; position: absolute; top: 6px; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--g-500);
+  box-shadow: 0 0 12px rgba(221,185,98,0.7);
+}
+
+/* ===================== SILK HERO BLOCK ===================== */
+.hero-block {
+  position: relative;
+  color: #ECE7DA;
+  overflow: hidden;
+  padding: 60px 0 16px;
+  background:
+    linear-gradient(125deg,
+      rgba(168,208,232,0.42) 0%,
+      rgba(110,175,215,0.34) 6%,
+      rgba(72,138,182,0.22) 14%,
+      rgba(45,103,148,0.12) 24%,
+      transparent 38%),
+    linear-gradient(140deg,
+      transparent 50%,
+      rgba(15,78,128,0.28) 65%,
+      transparent 88%),
+    linear-gradient(118deg,
+      transparent 16%,
+      rgba(255,255,255,0.05) 20%,
+      transparent 24%),
+    radial-gradient(ellipse 110% 100% at 28% 22%,
+      #1A5F94 0%,
+      #0F4E80 22%,
+      #0A3D6E 45%,
+      #053060 68%,
+      #03203F 85%,
+      #02152B 100%);
+}
+.hero-block::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.85   0 0 0 0 0.85   0 0 0 0 1   0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/></svg>");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hero-block::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(95deg, transparent 45%, rgba(255,255,255,0.025) 52%, transparent 60%),
+    linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.22) 100%);
+  pointer-events: none;
+}
+.hero-block > * { position: relative; z-index: 2; }
+
+.hero-horizon { position: relative; height: 100px; margin-top: 4px; z-index: 2; }
+.hero-horizon svg { display: block; width: 100%; height: 100%; }
+
+/* ===================== LUXURY BAR CHART ===================== */
+.luxe-bars {
+  position: relative;
+  margin: 18px 22px 0;
+  padding-bottom: 8px;
+  z-index: 2;
+}
+.bars-row {
+  display: flex; align-items: flex-end;
+  gap: 7px;
+  height: 180px;
+  position: relative;
+}
+.bar {
+  flex: 1;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.20) 0%,
+    rgba(255,255,255,0.12) 50%,
+    rgba(255,255,255,0.05) 100%);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 100px 100px 8px 8px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    0 6px 14px rgba(0,0,0,0.16);
+  transition: all 0.3s cubic-bezier(.2,.7,.2,1);
+  position: relative;
+  z-index: 1;
+}
+.bar.gold {
+  background: linear-gradient(180deg,
+    #FBEFC9 0%,
+    #F5E2A5 18%,
+    #DDB962 38%,
+    #C29948 62%,
+    #8B6E2A 100%);
+  border: 1px solid rgba(255,248,224,0.55);
+  border-radius: 100px 100px 6px 6px;
+  box-shadow:
+    0 0 38px rgba(221,185,98,0.60),
+    0 0 14px rgba(221,185,98,0.50),
+    0 8px 22px rgba(122,92,32,0.4),
+    inset 0 2px 0 rgba(255,255,255,0.55),
+    inset 0 -5px 10px rgba(92,71,22,0.30);
+  z-index: 3;
+  position: relative;
+}
+.bar.gold::after {
+  /* extra outer glow halo */
+  content: '';
+  position: absolute;
+  inset: -16px;
+  background: radial-gradient(ellipse at center, rgba(221,185,98,0.32), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(8px);
+}
+
+.bar-threshold {
+  position: absolute;
+  left: -4px; right: -4px;
+  top: 50%;
+  height: 1px;
+  background-image: repeating-linear-gradient(90deg,
+    rgba(255,255,255,0.42) 0 5px,
+    transparent 5px 11px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===================== CREAM RATE PILL OVERLAY ===================== */
+.rate-pill-luxe {
+  position: relative;
+  margin: 0 22px;
+  display: flex; align-items: center;
+  padding: 11px 18px 11px 11px;
+  background: linear-gradient(180deg,
+    rgba(252,250,245,0.96) 0%,
+    rgba(245,242,234,0.92) 100%);
+  border: 1px solid rgba(201,195,179,0.55);
+  border-radius: 999px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 20px 44px rgba(2,21,43,0.45),
+    0 6px 14px rgba(2,21,43,0.25),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 0 0 1px rgba(255,255,255,0.4);
+  transform: translateY(-28px);
+  z-index: 10;
+}
+.rate-pill-luxe .coin {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%,
+    #FBEFC9 0%,
+    #F5E2A5 25%,
+    #DDB962 55%,
+    #8B6E2A 90%,
+    #5C4716 100%);
+  display: grid; place-items: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.65),
+    inset 0 -2px 5px rgba(0,0,0,0.20),
+    0 3px 8px rgba(122,92,32,0.30);
+  flex-shrink: 0;
+  position: relative;
+}
+.rate-pill-luxe .coin::after {
+  content: ''; position: absolute; inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+}
+.rate-pill-luxe .coin span {
+  font-family: var(--sans); font-weight: 900; font-size: 16px;
+  color: #2E2206; letter-spacing: -0.05em;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  position: relative; z-index: 2;
+}
+.rate-pill-luxe .content {
+  flex: 1;
+  margin-left: 13px;
+  display: flex; flex-direction: column; gap: 0;
+}
+.rate-pill-luxe .top {
+  font-family: var(--sans); font-weight: 600;
+  font-size: 13.5px; color: var(--m-ink);
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+.rate-pill-luxe .top b {
+  font-weight: 700;
+  color: var(--m-ink);
+}
+.rate-pill-luxe .pct {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 11.5px; color: var(--g-700);
+  letter-spacing: 0.01em;
+  margin-top: 1px;
+}
+.rate-pill-luxe .pct .arrow-up {
+  display: inline-block;
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--g-600);
+  margin-right: 2px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+.rate-pill-luxe .chevron {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(180deg,
+    rgba(221,185,98,0.20) 0%,
+    rgba(181,138,53,0.12) 100%);
+  border: 1px solid rgba(181,138,53,0.35);
+  display: grid; place-items: center;
+  color: var(--g-700);
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.rate-pill-luxe .chevron svg { stroke: var(--g-700); }
+
+/* ===================== SILVER MODE (Silver tab on Dashboard) ===================== */
+
+/* Toggle pill — Silver active state */
+.hero-block.is-silver-mode .metal-toggle button.is-active {
+  background: radial-gradient(circle at 30% 22%,
+    var(--sv-50) 0%,
+    var(--sv-100) 18%,
+    var(--sv-300) 50%,
+    var(--sv-500) 78%,
+    var(--sv-700) 100%);
+  color: var(--sv-800);
+  box-shadow:
+    0 4px 16px -2px rgba(160,168,181,0.6),
+    0 0 18px rgba(222,227,235,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.85),
+    inset 0 -2px 4px rgba(0,0,0,0.18);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.45);
+}
+
+/* Brushed-silver metallic balance number */
+.hero-block.is-silver-mode .metallic-gold {
+  background: linear-gradient(180deg,
+    #FFFFFF 0%,
+    #F1F4F8 14%,
+    #DEE3EB 30%,
+    #C0C7D2 45%,
+    #8B95A4 62%,
+    #5E677A 80%,
+    #2A3142 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(0,0,0,0.30))
+    drop-shadow(0 4px 9px rgba(0,0,0,0.35))
+    drop-shadow(0 0 6px rgba(200,215,235,0.18));
+}
+
+/* Highlighted "today" bar becomes chrome silver */
+.hero-block.is-silver-mode .bar.gold {
+  background: linear-gradient(180deg,
+    #FFFFFF 0%,
+    #F1F4F8 16%,
+    #DEE3EB 32%,
+    #A0A8B5 58%,
+    #5E677A 85%,
+    #2A3142 100%);
+  border: 1px solid rgba(255,255,255,0.78);
+  box-shadow:
+    0 0 42px rgba(192,199,210,0.65),
+    0 0 18px rgba(255,255,255,0.55),
+    0 8px 24px rgba(46,52,63,0.45),
+    inset 0 2px 0 rgba(255,255,255,0.78),
+    inset 0 -5px 11px rgba(42,49,66,0.38);
+}
+.hero-block.is-silver-mode .bar.gold::after {
+  background: radial-gradient(ellipse at center, rgba(200,215,235,0.42), transparent 60%);
+}
+
+/* Other bars get a slight cool-tone shift in silver mode */
+.hero-block.is-silver-mode .bar:not(.gold) {
+  background: linear-gradient(180deg,
+    rgba(240,245,252,0.22) 0%,
+    rgba(220,228,238,0.14) 50%,
+    rgba(200,210,225,0.06) 100%);
+  border: 1px solid rgba(220,228,238,0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.26),
+    0 6px 14px rgba(0,0,0,0.16);
+}
+
+/* Threshold line — slightly cooler */
+.hero-block.is-silver-mode .bar-threshold {
+  background-image: repeating-linear-gradient(90deg,
+    rgba(222,227,235,0.55) 0 5px,
+    transparent 5px 11px);
+}
+
+/* Sparkles glow white-cool in silver mode */
+.hero-block.is-silver-mode .sparkle {
+  filter: drop-shadow(0 0 6px rgba(245,250,255,0.85)) drop-shadow(0 0 12px rgba(200,215,235,0.25));
+}
+.hero-block.is-silver-mode .sparkle path { fill: #F5FAFF; }
+
+/* Subtle cool ambient lift for the silver hero — a faint cool highlight */
+.hero-block.is-silver-mode::after {
+  background:
+    linear-gradient(95deg, transparent 45%, rgba(245,250,255,0.045) 52%, transparent 60%),
+    linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.22) 100%);
+}
+
+/* Tighter chart integration — push rate pill slightly more into the chart */
+.rate-pill-luxe { transform: translateY(-42px); }
+
+/* ===================== MARBLE SURFACE ===================== */
+.marble-surface {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,0.7), transparent 35%),
+    radial-gradient(circle at 78% 38%, rgba(236,231,218,0.7), transparent 40%),
+    radial-gradient(circle at 35% 75%, rgba(201,195,179,0.18), transparent 35%),
+    radial-gradient(circle at 90% 85%, rgba(221,185,98,0.10), transparent 40%),
+    linear-gradient(180deg, #FCFBF8 0%, #F5F2EA 50%, #ECE7DA 100%);
+  color: var(--m-text);
+  padding-top: 26px;
+}
+.marble-surface::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(102deg, transparent 0 80px, rgba(201,195,179,0.12) 80px 81px, transparent 81px 200px),
+    repeating-linear-gradient(76deg,  transparent 0 130px, rgba(201,195,179,0.08) 130px 131px, transparent 131px 260px),
+    repeating-linear-gradient(120deg, transparent 0 200px, rgba(139,110,42,0.05) 200px 201px, transparent 201px 360px);
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+}
+.marble-surface > * { position: relative; z-index: 2; }
+
+/* ============ HEADER ============ */
+.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 24px 18px;
+}
+.user-chip { display: flex; align-items: center; gap: 14px; }
+.avatar-ring {
+  width: 44px; height: 44px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,0.5), transparent 50%),
+    linear-gradient(150deg, #5482B4, #1B4275 60%, #0A3D6E);
+  display: grid; place-items: center;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 17px; color: #ECE7DA;
+  letter-spacing: -0.02em;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+  position: relative;
+}
+.avatar-ring::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  border: 1px solid rgba(221,185,98,0.55);
+}
+.greet-eyebrow {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 13px; color: rgba(236,231,218,0.7);
+  letter-spacing: 0;
+}
+.greet-name {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 19px; color: #ECE7DA;
+  letter-spacing: -0.015em;
+}
+.header-icons { display: flex; gap: 10px; align-items: center; }
+.icon-btn {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(221,185,98,0.25);
+  background: linear-gradient(180deg, rgba(15,78,128,0.45), rgba(5,48,96,0.35));
+  display: grid; place-items: center;
+  color: #ECE7DA;
+  border-radius: 50%;
+  position: relative;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(2,21,43,0.25);
+}
+.icon-btn .dot {
+  position: absolute; top: 8px; right: 10px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--g-400);
+  box-shadow: 0 0 8px rgba(221,185,98,0.8);
+}
+.icon-btn.bell svg { stroke: var(--g-200); }
+
+.tier-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 14px;
+  background: linear-gradient(180deg, rgba(15,78,128,0.55), rgba(5,48,96,0.4));
+  border: 1px solid var(--g-500);
+  border-radius: 999px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 12px; color: #ECE7DA;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(2,21,43,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.tier-chip .crown svg { width: 14px; height: 14px; fill: var(--g-200); }
+
+/* ===================== METAL TOGGLE ===================== */
+.metal-toggle-wrap { display: flex; justify-content: center; padding: 14px 0 24px; }
+.metal-toggle {
+  display: inline-flex; align-items: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(221,185,98,0.22);
+  border-radius: 999px;
+  padding: 4px;
+  backdrop-filter: blur(8px);
+}
+.metal-toggle button {
+  padding: 9px 28px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 11.5px; letter-spacing: 0.20em; text-transform: uppercase;
+  color: #8E8E80;
+  border-radius: 999px;
+  transition: all 0.35s cubic-bezier(.2,.7,.2,1);
+}
+.metal-toggle button.is-active {
+  background: radial-gradient(circle at 30% 25%, var(--g-50), var(--g-300) 55%, var(--g-600) 100%);
+  color: #2E2206;
+  box-shadow:
+    0 4px 14px -2px rgba(221,185,98,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 -2px 4px rgba(0,0,0,0.16);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.22);
+}
+
+/* ===================== METALLIC GOLD HEADLINE (sans, refined) ===================== */
+.balance-display { text-align: center; padding: 4px 0 6px; }
+.metallic-gold {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg,
+    #FBEFC9 0%,
+    #F5E2A5 18%,
+    #DDB962 42%,
+    #B58A35 62%,
+    #8B6E2A 82%,
+    #5C4716 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 rgba(0,0,0,0.22))
+    drop-shadow(0 4px 9px rgba(0,0,0,0.30));
+  position: relative;
+}
+.balance-3d {
+  font-size: 76px;
+  line-height: 0.95;
+  padding: 0 4px;
+}
+.balance-3d sup {
+  font-size: 28px;
+  font-weight: 600;
+  vertical-align: super;
+  margin-left: 2px;
+  opacity: 0.92;
+}
+
+/* Sparkles */
+.balance-row { position: relative; display: inline-block; }
+.sparkle {
+  position: absolute; pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(251,239,201,0.7));
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+.sparkle.s1 { top: 10px; left: -10px; width: 16px; animation-delay: 0s; }
+.sparkle.s2 { top: 24px; right: 18px; width: 11px; animation-delay: 1.2s; }
+.sparkle.s3 { top: -2px; right: 4px; width: 13px; animation-delay: 2.1s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
+  50%      { opacity: 0.95; transform: scale(1.15) rotate(20deg); }
+}
+
+.balance-aed {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 14px;
+  color: rgba(236,231,218,0.75);
+  margin-top: 10px;
+  letter-spacing: 0.01em;
+}
+.balance-aed .approx {
+  font-family: var(--sans); font-weight: 500;
+  font-size: 14px; color: var(--g-200);
+  margin-right: 6px;
+}
+
+/* ===================== GOLD RATE PILL (dashboard only) ===================== */
+.rate-pill {
+  margin: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px 12px 12px;
+  background: linear-gradient(180deg, rgba(15,78,128,0.7), rgba(5,48,96,0.6));
+  border: 1px solid var(--g-500);
+  border-radius: 999px;
+  position: relative;
+  box-shadow:
+    0 14px 28px rgba(2,21,43,0.45),
+    0 4px 10px rgba(2,21,43,0.3),
+    inset 0 1px 0 rgba(221,185,98,0.25);
+  transform: translateY(-24px);
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+.rate-pill .coin {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-700) 100%);
+  display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -2px 4px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+}
+.rate-pill .coin span {
+  font-family: var(--sans); font-size: 15px; font-weight: 900;
+  color: #2E2206; letter-spacing: -0.04em;
+}
+.rate-pill .label {
+  flex: 1;
+  font-family: var(--sans); font-weight: 500;
+  font-size: 13px; color: #ECE7DA;
+  margin-left: 12px;
+  letter-spacing: 0;
+}
+.rate-pill .label span { color: var(--g-200); font-weight: 700; margin-left: 4px; }
+.rate-pill .arrow {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(221,185,98,0.14);
+  display: grid; place-items: center;
+}
+.rate-pill .arrow svg { stroke: var(--g-200); }
+
+/* ===================== SECTION HEADS ===================== */
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px 16px;
+}
+.section-head h3 {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 20px; color: var(--m-ink);
+  letter-spacing: -0.02em;
+}
+.section-head h3 em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(180deg, var(--g-400), var(--g-700));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.section-head .right-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 13px; color: var(--g-700);
+  letter-spacing: 0;
+}
+.section-head .right-link .bell-mini svg {
+  stroke: var(--g-600); fill: var(--g-200); width: 14px; height: 14px;
+}
+
+/* ===================== QUICK ACCESS ===================== */
+.qa-grid {
+  padding: 0 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  margin-bottom: 14px;
+}
+.qa-card {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255,255,255,0.92), transparent 42%),
+    radial-gradient(circle at 75% 65%, rgba(236,231,218,0.7), transparent 50%),
+    linear-gradient(160deg, #FCFBF8 0%, #EFEADC 100%);
+  border: 1px solid rgba(201,195,179,0.45);
+  padding: 18px;
+  position: relative;
+  min-height: 138px;
+  border-radius: 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow:
+    0 4px 12px -3px rgba(80,60,20,0.10),
+    0 1px 2px rgba(80,60,20,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  transition: transform 0.22s cubic-bezier(.2,.7,.2,1), box-shadow 0.22s ease;
+}
+.qa-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 20px; pointer-events: none;
+  background:
+    repeating-linear-gradient(112deg, transparent 0 30px, rgba(201,195,179,0.10) 30px 31px, transparent 31px 70px),
+    repeating-linear-gradient(78deg,  transparent 0 50px, rgba(139,110,42,0.05) 50px 51px, transparent 51px 110px);
+  mix-blend-mode: multiply; opacity: 0.75;
+}
+.qa-card:active { transform: translateY(1px); box-shadow: 0 2px 6px -2px rgba(80,60,20,0.10); }
+.qa-card .qa-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-600) 100%);
+  box-shadow:
+    0 5px 10px -3px rgba(139,110,42,0.42),
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    inset 0 -2px 4px rgba(0,0,0,0.16);
+  margin-bottom: 12px;
+  position: relative; z-index: 2;
+}
+.qa-card .qa-icon svg { width: 22px; height: 22px; stroke: #3A2A0B; fill: none; stroke-width: 1.7; }
+.qa-card .qa-icon.silver { background: radial-gradient(circle at 30% 28%, var(--s-100), #C5C7CC 55%, #6F7178); }
+.qa-card .qa-icon.silver svg { stroke: #1E222F; }
+.qa-card h4 {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 17px; color: var(--m-ink);
+  letter-spacing: -0.015em; position: relative; z-index: 2;
+}
+.qa-card p {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 12.5px; color: var(--m-text);
+  margin-top: 3px; letter-spacing: 0;
+  position: relative; z-index: 2;
+}
+.qa-card .qa-arrow {
+  position: absolute; top: 16px; right: 16px;
+  color: var(--g-600); opacity: 0.55; z-index: 3;
+}
+
+/* ===================== WISHLIST ===================== */
+.wishlist-card {
+  margin: 0 24px 22px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.92), transparent 42%),
+    linear-gradient(160deg, #FCFBF8 0%, #EFEADC 100%);
+  border: 1px solid rgba(201,195,179,0.45);
+  padding: 16px 18px;
+  display: flex; align-items: center; gap: 14px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px -3px rgba(80,60,20,0.10), inset 0 1px 0 rgba(255,255,255,0.85);
+  position: relative;
+}
+.wishlist-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: 20px; pointer-events: none;
+  background: repeating-linear-gradient(102deg, transparent 0 40px, rgba(201,195,179,0.08) 40px 41px, transparent 41px 90px);
+  mix-blend-mode: multiply;
+}
+.wishlist-card .qa-icon { margin-bottom: 0; flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; }
+.wishlist-card .meta { flex: 1; position: relative; z-index: 2; }
+.wishlist-card .meta h4 {
+  font-family: var(--sans); font-weight: 700; font-size: 17px;
+  color: var(--m-ink); letter-spacing: -0.015em;
+}
+.wishlist-card .meta p {
+  font-family: var(--sans); font-weight: 400; font-size: 12.5px;
+  color: var(--m-text); margin-top: 3px;
+}
+.wishlist-card .wl-arrow {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--g-200), var(--g-500));
+  display: grid; place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 10px -2px rgba(139,110,42,0.38);
+  flex-shrink: 0;
+}
+.wishlist-card .wl-arrow svg { stroke: #2E2206; }
+
+/* ===================== TRANSACTION LIST ===================== */
+.tx-list { margin: 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.tx-row {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(201,195,179,0.32);
+  padding: 14px 16px;
+  border-radius: 16px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(80,60,20,0.05);
+}
+.tx-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-600));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 3px 7px -2px rgba(139,110,42,0.38);
+}
+.tx-icon svg { width: 16px; height: 16px; stroke: #2E2206; fill: none; stroke-width: 1.8; }
+.tx-icon.silver { background: radial-gradient(circle at 30% 28%, var(--s-100), #C5C7CC 55%, #6F7178); }
+.tx-icon.silver svg { stroke: #1E222F; }
+.tx-icon.out { background: radial-gradient(circle at 30% 28%, #FFE4D0, #E5A07D 55%, #B85A32); }
+.tx-icon.out svg { stroke: #3A1F0E; }
+
+.tx-meta { flex: 1; }
+.tx-title {
+  font-family: var(--sans); font-weight: 600; font-size: 14.5px;
+  color: var(--m-ink); letter-spacing: -0.01em;
+}
+.tx-sub {
+  font-family: var(--sans); font-weight: 400; font-size: 12px;
+  color: var(--m-muted); margin-top: 2px;
+}
+.tx-amount { text-align: right; }
+.tx-amount .v {
+  font-family: var(--sans); font-weight: 700; font-size: 16px;
+  color: var(--m-ink); letter-spacing: -0.01em;
+}
+.tx-amount .v.up {
+  background: linear-gradient(180deg, var(--g-400), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tx-amount .v.dn { color: var(--danger); }
+.tx-amount .s {
+  font-family: var(--sans); font-weight: 400; font-size: 11.5px;
+  color: var(--m-muted); margin-top: 2px;
+}
+
+/* ===================== CTA BUTTONS ===================== */
+.pill-gold {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: 56px; padding: 0 26px;
+  background: radial-gradient(circle at 30% 22%, var(--g-50), var(--g-300) 48%, var(--g-600) 100%);
+  color: #2E2206;
+  border-radius: 999px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+  width: 100%;
+  position: relative; overflow: hidden;
+  box-shadow: var(--el-gold);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.28);
+}
+.pill-gold::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-120%); }
+  55%, 65% { transform: translateX(120%); }
+}
+
+.pill-out-marble {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: 54px; padding: 0 22px;
+  background: rgba(255,255,255,0.6);
+  color: var(--m-ink);
+  border: 1px solid rgba(201,195,179,0.55);
+  border-radius: 999px;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+  width: 100%;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 6px rgba(80,60,20,0.06), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* ===================== ONBOARDING ===================== */
+#screen-onboarding { padding-bottom: 30px; background: var(--silk-deep); }
+.onb {
+  display: flex; flex-direction: column;
+  min-height: 776px;
+  padding: 70px 28px 32px;
+  position: relative;
+  background:
+    linear-gradient(125deg, rgba(168,208,232,0.42) 0%, rgba(110,175,215,0.34) 6%, rgba(72,138,182,0.20) 16%, transparent 36%),
+    linear-gradient(140deg, transparent 50%, rgba(15,78,128,0.28) 65%, transparent 90%),
+    radial-gradient(ellipse 110% 100% at 28% 22%, #1A5F94 0%, #0F4E80 22%, #0A3D6E 45%, #053060 68%, #02152B 100%);
+  overflow: hidden;
+}
+.onb::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.85   0 0 0 0 0.85   0 0 0 0 1   0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/></svg>");
+  mix-blend-mode: overlay; opacity: 0.55; pointer-events: none;
+}
+.onb-skip {
+  position: absolute; top: 60px; right: 22px;
+  font-family: var(--sans); font-weight: 500; font-size: 13px;
+  color: rgba(236,231,218,0.7);
+  padding: 8px 12px; z-index: 5;
+  letter-spacing: 0.02em;
+}
+.onb-top {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 10.5px; letter-spacing: 0.28em;
+  color: var(--g-200); text-transform: uppercase;
+  margin-bottom: 6px;
+  position: relative; z-index: 2;
+}
+.onb-top .crest-mini-mark {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-700));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.onb-art {
+  flex: 0 0 auto; height: 320px;
+  display: grid; place-items: center;
+  position: relative; z-index: 2;
+  margin: 10px 0 6px;
+}
+.coin-stage { position: relative; width: 220px; height: 220px; display: grid; place-items: center; }
+.coin-disc {
+  position: relative;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 26%),
+    radial-gradient(circle at 70% 78%, rgba(46,34,6,0.55) 0%, transparent 50%),
+    conic-gradient(from 215deg,
+      #FBEFC9 0deg, #F5E2A5 60deg, #DDB962 120deg, #8B6E2A 180deg, #5C4716 240deg, #8B6E2A 300deg, #FBEFC9 360deg);
+  box-shadow:
+    0 32px 70px -10px rgba(221,185,98,0.5),
+    0 12px 24px rgba(0,0,0,0.4),
+    inset 0 0 0 1px rgba(255,255,255,0.32),
+    inset 0 -12px 26px rgba(0,0,0,0.28);
+  animation: spin 38s linear infinite;
+  display: grid; place-items: center;
+}
+.coin-disc::before {
+  content: ''; position: absolute; inset: 14px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.42);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.coin-emblem {
+  position: relative;
+  font-family: var(--sans); font-weight: 900;
+  font-size: 78px; color: #2E2206;
+  letter-spacing: -0.06em;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5), 0 2px 4px rgba(0,0,0,0.22);
+  animation: counterspin 38s linear infinite;
+}
+@keyframes counterspin { to { transform: rotate(-360deg); } }
+.orbit-coin {
+  position: absolute; width: 50px; height: 50px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--sans); font-weight: 900; font-size: 18px;
+  color: #2E2206; letter-spacing: -0.04em;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.42);
+}
+.orbit-coin.top {
+  top: 2px; right: 6px;
+  background: radial-gradient(circle at 30% 28%, var(--s-100), #C5C7CC 55%, #6F7178);
+  color: #1E222F;
+}
+.orbit-coin.bot {
+  bottom: 12px; left: 4px; width: 44px; height: 44px; font-size: 15px;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-700));
+}
+
+.onb-content { flex: 1 1 auto; text-align: center; position: relative; z-index: 2; }
+.onb-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 10.5px; letter-spacing: 0.30em;
+  color: var(--g-200); text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.onb-eyebrow::before, .onb-eyebrow::after {
+  content: ''; width: 22px; height: 1px; background: var(--g-500);
+}
+
+.onb-title {
+  font-family: var(--sans); font-weight: 800;
+  font-size: 46px; line-height: 1.02;
+  letter-spacing: -0.035em; color: #ECE7DA;
+}
+.onb-title .gold {
+  background: linear-gradient(180deg, #FBEFC9 0%, #DDB962 40%, #8B6E2A 75%, #5C4716 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  font-style: italic; font-weight: 700;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+}
+.onb-title .amp { font-style: italic; font-weight: 400; color: var(--g-200); }
+.onb-sub {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 15.5px; line-height: 1.5;
+  color: #D2CDBE;
+  max-width: 290px; margin: 18px auto 0;
+}
+.onb-dots {
+  display: flex; gap: 6px; justify-content: center;
+  margin: 28px 0 24px;
+}
+.onb-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+.onb-dot.is-active {
+  width: 24px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--g-200), var(--g-500));
+  box-shadow: 0 0 12px rgba(221,185,98,0.55);
+}
+.onb-cta { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
+.onb-secondary {
+  text-align: center;
+  font-family: var(--sans); font-weight: 400; font-size: 13px;
+  color: rgba(236,231,218,0.6); margin-top: 8px;
+}
+.onb-secondary b { color: var(--g-200); font-weight: 700; }
+
+/* ===================== DETAIL HEADER ===================== */
+.detail-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 24px 14px;
+}
+.back-btn {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(221,185,98,0.30);
+  background: linear-gradient(180deg, rgba(15,78,128,0.45), rgba(5,48,96,0.35));
+  display: grid; place-items: center;
+  color: #ECE7DA; border-radius: 50%;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(2,21,43,0.25);
+}
+.detail-title {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 18px; color: #ECE7DA;
+  letter-spacing: -0.02em;
+}
+.detail-title em {
+  font-style: italic; font-weight: 700;
+  color: var(--g-200);
+}
+
+/* ===================== BUY / SELL ===================== */
+.buy-wrap { padding: 0 24px; }
+.metal-segments {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 5px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(80,60,20,0.06);
+}
+.metal-segments button {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px;
+  font-family: var(--sans); font-weight: 600; font-size: 12.5px;
+  color: var(--m-muted); text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(.2,.7,.2,1);
+}
+.metal-segments button.is-active {
+  background: linear-gradient(180deg, #FFFFFF, #F5F2EA);
+  color: var(--m-ink);
+  box-shadow: 0 3px 8px -2px rgba(80,60,20,0.18), inset 0 1px 0 rgba(255,255,255,1);
+}
+.metal-segments .dot-g {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-700));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.metal-segments .dot-s {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, var(--s-100), #C5C7CC 55%, #6F7178);
+}
+
+.quick-amounts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-bottom: 24px;
+}
+.quick-amounts button {
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 12px 4px;
+  display: flex; flex-direction: column; gap: 3px; align-items: center;
+  border-radius: 14px;
+  transition: all 0.25s cubic-bezier(.2,.7,.2,1);
+  box-shadow: 0 2px 4px rgba(80,60,20,0.05);
+}
+.quick-amounts button .a {
+  font-family: var(--sans); font-weight: 700; font-size: 17px;
+  color: var(--m-ink); letter-spacing: -0.02em;
+}
+.quick-amounts button .b {
+  font-family: var(--sans); font-weight: 500; font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--m-muted); text-transform: uppercase;
+}
+.quick-amounts button.is-active {
+  background: radial-gradient(circle at 30% 25%, var(--g-50), var(--g-300) 55%, var(--g-600));
+  border-color: var(--g-600);
+  box-shadow: 0 5px 12px -3px rgba(139,110,42,0.45), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.quick-amounts button.is-active .a, .quick-amounts button.is-active .b { color: #2E2206; }
+
+.summary-card {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(80,60,20,0.06);
+}
+.sum-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0;
+}
+.sum-row .k {
+  font-family: var(--sans); font-weight: 500; font-size: 13.5px;
+  color: var(--m-text);
+}
+.sum-row .v {
+  font-family: var(--sans); font-weight: 600; font-size: 14.5px;
+  color: var(--m-ink); letter-spacing: -0.01em;
+}
+.sum-row.total {
+  border-top: 1px dashed rgba(201,195,179,0.6);
+  margin-top: 10px; padding-top: 16px;
+}
+.sum-row.total .k { font-weight: 600; font-size: 14px; }
+.sum-row.total .v {
+  font-family: var(--sans); font-size: 22px; font-weight: 800;
+  background: linear-gradient(180deg, var(--g-300), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: -0.025em;
+}
+
+.method-card {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(80,60,20,0.06);
+}
+.method-card .badge {
+  width: 42px; height: 30px;
+  background: linear-gradient(135deg, #0F4E80, #02152B);
+  border: 1px solid var(--g-500);
+  display: grid; place-items: center;
+  font-family: var(--sans); font-weight: 800; font-size: 10px;
+  color: var(--g-200); letter-spacing: 0.14em;
+  border-radius: 5px;
+}
+.method-card .meta { flex: 1; }
+.method-card .nm {
+  font-family: var(--sans); font-weight: 600; font-size: 14.5px;
+  color: var(--m-ink); letter-spacing: -0.005em;
+}
+.method-card .sb {
+  font-family: var(--sans); font-weight: 400; font-size: 12px;
+  color: var(--m-muted); margin-top: 2px;
+}
+.method-card .change {
+  font-family: var(--sans); font-weight: 600; font-size: 13px;
+  color: var(--g-700);
+}
+.security-note {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 16px;
+  font-family: var(--sans); font-weight: 400; font-size: 11.5px;
+  color: var(--m-muted);
+}
+.security-note svg { stroke: var(--g-600); }
+
+/* ===================== GOLD DETAILS (stat strip) ===================== */
+.stat-strip {
+  margin: 0 24px 20px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 16px 8px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(80,60,20,0.06);
+}
+.stat-strip::before {
+  content: ''; position: absolute;
+  top: 14px; bottom: 14px; left: 50%; width: 1px;
+  background: rgba(201,195,179,0.55);
+}
+.stat-strip .cell { text-align: center; padding: 0 6px; }
+.stat-strip .k {
+  font-family: var(--sans); font-weight: 600;
+  font-size: 10.5px; letter-spacing: 0.14em;
+  color: var(--m-muted); text-transform: uppercase;
+}
+.stat-strip .v {
+  font-family: var(--sans); font-size: 20px; font-weight: 800;
+  color: var(--m-ink); margin-top: 5px; letter-spacing: -0.025em;
+}
+.stat-strip .v.gold {
+  background: linear-gradient(180deg, var(--g-300), var(--g-700));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.stat-strip .s {
+  font-family: var(--sans); font-weight: 400; font-size: 11.5px;
+  color: var(--m-muted); margin-top: 3px;
+}
+
+/* ===================== LUXURY CHART CARD ===================== */
+.chart-luxe {
+  margin: 0 24px 22px;
+  position: relative;
+  border: 1px solid rgba(201,195,179,0.45);
+  border-radius: 22px;
+  padding: 22px 22px 18px;
+  background:
+    /* warm glow top */
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(221,185,98,0.10), transparent 60%),
+    /* soft top sheen */
+    linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.6) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 12px 36px -8px rgba(80,60,20,0.18),
+    0 4px 14px rgba(80,60,20,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  overflow: hidden;
+}
+.chart-luxe::before {
+  /* gold corner accent */
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle at 100% 0%, rgba(221,185,98,0.22), transparent 65%);
+  pointer-events: none;
+}
+
+.chart-luxe-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 14px;
+  position: relative; z-index: 2;
+}
+.chart-luxe-head .head-left { display: flex; flex-direction: column; gap: 4px; }
+.chart-luxe-head .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 10px; letter-spacing: 0.28em;
+  color: var(--g-700); text-transform: uppercase;
+}
+.chart-luxe-head .eyebrow::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--g-500); box-shadow: 0 0 8px rgba(181,138,53,0.7);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.4); opacity: 0.6; }
+}
+.chart-luxe-head h3 {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 19px; color: var(--m-ink);
+  letter-spacing: -0.02em; line-height: 1.1;
+}
+.chart-luxe-head h3 em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(180deg, var(--g-300), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.range-toggle-luxe {
+  display: inline-flex; gap: 2px;
+  border: 1px solid rgba(201,195,179,0.50);
+  border-radius: 999px;
+  padding: 3px;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(6px);
+}
+.range-toggle-luxe button {
+  padding: 6px 11px;
+  font-family: var(--sans); font-weight: 600; font-size: 10.5px;
+  color: var(--m-muted); letter-spacing: 0.06em;
+  border-radius: 999px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+.range-toggle-luxe button.is-active {
+  background: linear-gradient(180deg, #0F4E80, #02152B);
+  color: var(--g-200);
+  box-shadow: 0 2px 6px rgba(2,21,43,0.32), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Chart canvas */
+.chart-canvas {
+  position: relative;
+  margin: 4px -8px 0;
+  height: 200px;
+  z-index: 2;
+}
+.chart-canvas svg.chart-svg {
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* Floating glass INSIGHT card */
+.chart-insight {
+  position: absolute;
+  top: 14px; right: 12px;
+  width: 158px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(252,250,245,0.85));
+  border: 1px solid rgba(221,185,98,0.5);
+  border-radius: 14px;
+  padding: 12px 14px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 14px 32px -8px rgba(80,60,20,0.22),
+    0 4px 10px rgba(80,60,20,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  z-index: 5;
+}
+.chart-insight::before {
+  /* inner gold highlight */
+  content: '';
+  position: absolute; inset: 1px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(255,248,224,0.32), transparent 30%);
+  pointer-events: none;
+}
+.chart-insight .ci-eb {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 9px; letter-spacing: 0.28em;
+  color: var(--g-700); text-transform: uppercase;
+  position: relative; z-index: 2;
+}
+.chart-insight .ci-eb::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--g-500); box-shadow: 0 0 6px rgba(181,138,53,0.7);
+}
+.chart-insight .ci-val {
+  font-family: var(--sans); font-weight: 800;
+  font-size: 22px; letter-spacing: -0.025em;
+  margin-top: 6px; line-height: 1;
+  background: linear-gradient(180deg, #F5E2A5 0%, #DDB962 30%, #B58A35 60%, #5C4716 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,0.06));
+  position: relative; z-index: 2;
+}
+.chart-insight .ci-val small {
+  font-size: 11px; font-weight: 600;
+  color: var(--g-700);
+  -webkit-text-fill-color: var(--g-700);
+  letter-spacing: 0.04em; margin-right: 4px;
+}
+.chart-insight .ci-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 8px;
+  padding: 4px 9px;
+  background: linear-gradient(180deg, rgba(221,185,98,0.18), rgba(181,138,53,0.10));
+  border: 1px solid rgba(221,185,98,0.45);
+  border-radius: 999px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--g-700);
+  position: relative; z-index: 2;
+}
+.chart-insight .ci-chip svg { width: 8px; height: 8px; fill: var(--g-600); }
+.chart-insight .ci-time {
+  font-family: var(--sans); font-weight: 500; font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--m-muted); margin-top: 8px;
+  position: relative; z-index: 2;
+}
+
+/* Chart foot — high/low + time */
+.chart-luxe-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 6px;
+  padding: 10px 4px 0;
+  border-top: 1px dashed rgba(201,195,179,0.5);
+  position: relative; z-index: 2;
+}
+.chart-luxe-foot .pair {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--sans); font-weight: 500; font-size: 11.5px;
+  color: var(--m-muted);
+}
+.chart-luxe-foot .pair b {
+  font-family: var(--sans); font-weight: 700;
+  color: var(--m-ink); letter-spacing: -0.01em;
+  font-size: 12.5px;
+}
+.chart-luxe-foot .dot-hi { width: 6px; height: 6px; border-radius: 50%; background: var(--g-400); }
+.chart-luxe-foot .dot-lo { width: 6px; height: 6px; border-radius: 50%; background: var(--m-soft); }
+
+/* CTA row */
+.cta-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  padding: 0 24px; margin-bottom: 22px;
+}
+
+/* Heritage plan */
+.plan-card {
+  margin: 0 24px 22px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(221,185,98,0.32), transparent 60%),
+    linear-gradient(160deg, #FCFBF8 0%, #F2E8C9 100%);
+  border: 1px solid rgba(221,185,98,0.55);
+  padding: 22px;
+  border-radius: 20px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 20px -4px rgba(139,110,42,0.20), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.plan-card::before {
+  content: ''; position: absolute; top: 8px; right: 8px; left: 8px; bottom: 8px;
+  border: 1px dashed rgba(139,110,42,0.22); border-radius: 14px;
+  pointer-events: none;
+}
+.plan-eb {
+  font-family: var(--sans); font-weight: 800; font-size: 10.5px;
+  letter-spacing: 0.22em; color: var(--g-700); text-transform: uppercase;
+}
+.plan-card h4 {
+  font-family: var(--sans); font-size: 21px; font-weight: 800;
+  color: var(--m-ink); margin-top: 8px; line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.plan-card h4 em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(180deg, var(--g-400), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.plan-card p {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 13.5px;
+  color: var(--m-text); line-height: 1.55; margin-top: 8px;
+}
+.plan-card p b { color: var(--g-700); font-weight: 700; }
+.plan-progress {
+  margin-top: 18px; height: 7px;
+  background: rgba(139,110,42,0.12);
+  border-radius: 999px; overflow: hidden;
+}
+.plan-progress .bar {
+  width: 62%; height: 100%;
+  background: linear-gradient(90deg, var(--g-200), var(--g-400), var(--g-700));
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.plan-meta {
+  display: flex; justify-content: space-between; margin-top: 10px;
+  font-family: var(--sans); font-weight: 600; font-size: 12px;
+  color: var(--m-text);
+}
+
+/* ===================== PORTFOLIO ===================== */
+.alloc-card {
+  margin: 0 24px 20px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(80,60,20,0.07);
+}
+.alloc-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px;
+}
+.alloc-head h3 {
+  font-family: var(--sans); font-weight: 700; font-size: 17px;
+  color: var(--m-ink); letter-spacing: -0.02em;
+}
+.alloc-head h3 em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(180deg, var(--g-400), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.alloc-head .manage {
+  display: inline-flex; padding: 6px 14px;
+  border: 1px solid var(--g-600);
+  background: rgba(221,185,98,0.10);
+  color: var(--g-700);
+  font-family: var(--sans); font-weight: 700; font-size: 10.5px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  border-radius: 999px;
+}
+.alloc-body { display: flex; align-items: center; gap: 22px; }
+.alloc-donut { width: 116px; height: 116px; position: relative; flex-shrink: 0; }
+.alloc-donut .center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.alloc-donut .center b {
+  font-family: var(--sans); font-size: 28px; font-weight: 800;
+  background: linear-gradient(180deg, var(--g-300), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: -0.03em;
+}
+.alloc-donut .center small {
+  font-family: var(--sans); font-weight: 700; font-size: 10px;
+  letter-spacing: 0.18em; color: var(--m-muted); text-transform: uppercase;
+  margin-top: 2px;
+}
+.legend { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.legend-item { display: flex; align-items: center; gap: 12px; }
+.legend-item .sw {
+  width: 12px; height: 12px; border-radius: 4px;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-700));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.legend-item .sw.silver { background: radial-gradient(circle at 30% 28%, var(--s-100), #C5C7CC 55%, #6F7178); }
+.legend-item .nm {
+  flex: 1; font-family: var(--sans); font-weight: 500; font-size: 13.5px;
+  color: var(--m-text);
+}
+.legend-item .vl {
+  font-family: var(--sans); font-weight: 700; font-size: 15px;
+  color: var(--m-ink); letter-spacing: -0.015em;
+}
+.legend-item .pct {
+  font-family: var(--sans); font-weight: 700; font-size: 11.5px;
+  color: var(--g-700); margin-left: 8px;
+}
+
+.growth-card {
+  margin: 0 24px 20px;
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(221,185,98,0.10), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.6) 100%);
+  border: 1px solid rgba(201,195,179,0.45);
+  padding: 22px;
+  border-radius: 22px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 36px -8px rgba(80,60,20,0.18), 0 4px 14px rgba(80,60,20,0.10), inset 0 1px 0 rgba(255,255,255,0.95);
+  overflow: hidden;
+}
+.growth-card::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle at 100% 0%, rgba(221,185,98,0.22), transparent 65%);
+  pointer-events: none;
+}
+.growth-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 14px;
+  position: relative; z-index: 2;
+}
+.growth-head .lbl {
+  font-family: var(--sans); font-weight: 700; font-size: 10.5px;
+  letter-spacing: 0.18em; color: var(--g-700); text-transform: uppercase;
+}
+.growth-head .vl {
+  font-family: var(--sans); font-size: 26px; font-weight: 800;
+  background: linear-gradient(180deg, var(--g-300), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-top: 5px;
+  letter-spacing: -0.03em;
+}
+.growth-head .ch {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  color: var(--g-700); margin-top: 4px;
+}
+.growth-card .chart-canvas { z-index: 2; }
+
+.perf-grid {
+  margin: 0 24px 20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.perf-cell {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(80,60,20,0.06);
+}
+.perf-cell .k {
+  font-family: var(--sans); font-weight: 700; font-size: 10.5px;
+  letter-spacing: 0.14em; color: var(--m-muted); text-transform: uppercase;
+}
+.perf-cell .v {
+  font-family: var(--sans); font-size: 23px; font-weight: 800;
+  color: var(--m-ink); margin-top: 7px; letter-spacing: -0.025em;
+}
+.perf-cell .v.gold {
+  background: linear-gradient(180deg, var(--g-300), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.perf-cell .s {
+  font-family: var(--sans); font-weight: 400; font-size: 12px;
+  color: var(--m-muted); margin-top: 4px;
+}
+
+.h-row {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(201,195,179,0.4);
+  padding: 16px 18px;
+  display: flex; align-items: center; gap: 14px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 10px rgba(80,60,20,0.06);
+}
+.h-row .glyph {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--sans); font-size: 16px; font-weight: 800;
+  color: #2E2206;
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-700));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 5px 10px -3px rgba(139,110,42,0.4);
+  letter-spacing: -0.03em;
+}
+.h-row .glyph.silver { background: radial-gradient(circle at 30% 28%, var(--s-100), #C5C7CC 55%, #6F7178); color: #1E222F; }
+.h-row .meta { flex: 1; }
+.h-row .nm {
+  font-family: var(--sans); font-weight: 700; font-size: 15.5px;
+  color: var(--m-ink); letter-spacing: -0.015em;
+}
+.h-row .nm em {
+  font-style: italic; font-weight: 600; color: var(--g-700);
+}
+.h-row .sb {
+  font-family: var(--sans); font-weight: 400; font-size: 12px;
+  color: var(--m-muted); margin-top: 2px;
+}
+.h-row .pr { text-align: right; }
+.h-row .pr .v {
+  font-family: var(--sans); font-size: 17px; font-weight: 800;
+  background: linear-gradient(180deg, var(--g-300), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: -0.02em;
+}
+.h-row .pr .d {
+  font-family: var(--sans); font-weight: 700; font-size: 11.5px;
+  color: var(--g-700); margin-top: 2px;
+}
+.holding-rows { margin: 0 24px; }
+
+/* ===================== INSPECTOR ===================== */
+.inspector {
+  position: sticky; top: 40px;
+  border: 1px solid var(--hl);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(221,185,98,0.06), transparent 50%),
+    linear-gradient(180deg, rgba(15,78,128,0.5), rgba(5,48,96,0.4));
+  padding: 28px;
+  border-radius: 18px;
+}
+.inspector .eyebrow-block {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 10.5px; letter-spacing: 0.28em;
+  color: var(--g-200); text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.inspector .eyebrow-block::before {
+  content: ''; width: 22px; height: 1px; background: var(--g-500);
+}
+.inspector h3 {
+  font-family: var(--sans); font-size: 28px; font-weight: 800;
+  color: #ECE7DA; letter-spacing: -0.035em; line-height: 1.05;
+}
+.inspector h3 em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(180deg, var(--g-200), var(--g-600));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.inspector .lede {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 13.5px; color: #BAB6AC;
+  line-height: 1.55; margin-top: 10px;
+}
+
+.color-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px; margin: 24px 0 18px;
+}
+.sw {
+  aspect-ratio: 1; padding: 9px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: var(--sans); font-weight: 600;
+  font-size: 9px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 6px;
+}
+.sw .nm { opacity: 0.75; }
+.sw .hx { opacity: 0.95; font-weight: 700; }
+.sw-silk {
+  background:
+    linear-gradient(125deg, rgba(168,208,232,0.42) 0%, rgba(72,138,182,0.20) 18%, transparent 38%),
+    radial-gradient(ellipse 110% 100% at 28% 22%, #1A5F94 0%, #0A3D6E 45%, #02152B 100%);
+  color: #ECE7DA; border: 1px solid var(--hl);
+}
+.sw-deep { background: #0A3D6E; color: #ECE7DA; border: 1px solid var(--hl); }
+.sw-gold {
+  background: radial-gradient(circle at 30% 28%, var(--g-50), var(--g-300) 55%, var(--g-700));
+  color: #2E2206;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+}
+.sw-marble {
+  background: radial-gradient(circle at 20% 22%, #fff, #F5F2EA 50%, #ECE7DA);
+  color: var(--m-ink); border: 1px solid rgba(201,195,179,0.4);
+}
+.sw-ivory { background: #FCFBF8; color: #3A2E14; border: 1px solid rgba(201,195,179,0.3); }
+.sw-stone { background: var(--m-muted); color: var(--silk-deep); }
+
+.type-block {
+  border-top: 1px solid var(--hl);
+  padding-top: 22px; margin-top: 6px;
+}
+.type-block .display {
+  font-family: var(--sans); font-size: 38px;
+  color: #ECE7DA; font-weight: 800;
+  line-height: 1.05; letter-spacing: -0.035em;
+}
+.type-block .display em {
+  font-style: italic; font-weight: 700;
+  background: linear-gradient(180deg, var(--g-100), var(--g-700));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.type-block .meta-sample {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 11px; letter-spacing: 0.24em;
+  color: #888679; text-transform: uppercase;
+  margin-top: 14px;
+}
+.type-block .body-sample {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 13.5px; line-height: 1.55;
+  color: #BAB6AC; margin-top: 8px;
+}
+
+.token-list {
+  margin-top: 22px;
+  border-top: 1px solid var(--hl);
+  padding-top: 16px;
+}
+.tk-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0;
+  font-family: var(--sans); font-weight: 500;
+  font-size: 12px; color: #BAB6AC;
+  border-bottom: 1px dashed rgba(221,185,98,0.10);
+}
+.tk-row:last-child { border-bottom: 0; }
+.tk-row b {
+  font-family: var(--sans); font-weight: 700;
+  font-size: 12.5px; color: var(--g-200);
+  letter-spacing: 0.02em;
+}
+
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 24px 0 0; color: var(--g-500);
+}
+.ornament .line { flex: 1; height: 1px; background: var(--g-500); opacity: 0.4; }
+.ornament svg { width: 14px; height: 14px; }
+
+@media (max-width: 1180px) {
+  .phone-wrap { position: relative; top: 0; }
+  .phone { transform: scale(0.86); transform-origin: top center; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- =========================== SIDEBAR =========================== -->
+  <aside>
+    <div class="brand">
+      <div class="crest-mark"><span>A</span></div>
+      <div>
+        <div class="brand-name">AREKKAL</div>
+        <div class="brand-tag">Heritage Gold &amp; Silver</div>
+      </div>
+    </div>
+
+    <div class="section-label">Screens</div>
+    <ul class="screen-list" id="screen-list">
+      <li class="screen-item is-active" data-target="screen-onboarding"><span class="screen-num">01</span> Welcome</li>
+      <li class="screen-item" data-target="screen-dashboard"><span class="screen-num">02</span> Vault</li>
+      <li class="screen-item" data-target="screen-gold"><span class="screen-num">03</span> Gold Holdings</li>
+      <li class="screen-item" data-target="screen-buy"><span class="screen-num">04</span> Buy &amp; Sell</li>
+      <li class="screen-item" data-target="screen-portfolio"><span class="screen-num">05</span> Portfolio</li>
+    </ul>
+
+    <div class="hint-card">
+      <h4>Tap to <em>explore</em></h4>
+      <p>Every CTA, tab and back button is wired. Move through the prototype as if it were a live app.</p>
+    </div>
+
+    <div class="aside-foot">
+      Visual System
+      <span>Sans Pro · Silk &amp; Gold — v4.0</span>
+    </div>
+  </aside>
+
+  <!-- =========================== PHONE =========================== -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="island"></div>
+
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="right">
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M1 7l2 3 2-3 2 3 2-3 2 3 2-3 2 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M2 8.5a8 8 0 0112 0M5 6a4 4 0 016 0M7.5 3.7a1 1 0 011 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="3" stroke="currentColor" opacity="0.5"/><rect x="2" y="2" width="14" height="7" rx="1.5" fill="currentColor"/><rect x="19.5" y="3.5" width="1.5" height="4" rx="0.5" fill="currentColor" opacity="0.5"/></svg>
+          </span>
+        </div>
+
+        <!-- Shared SVG defs for charts -->
+        <svg width="0" height="0" style="position:absolute;">
+          <defs>
+            <linearGradient id="goldAreaShared" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%"   stop-color="#DDB962" stop-opacity="0.48"/>
+              <stop offset="50%"  stop-color="#DDB962" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#DDB962" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="goldLineShared" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0"   stop-color="#8B6E2A"/>
+              <stop offset="0.5" stop-color="#F5E2A5"/>
+              <stop offset="1"   stop-color="#C9A24A"/>
+            </linearGradient>
+            <linearGradient id="sparkAreaH" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#DDB962" stop-opacity="0.5"/>
+              <stop offset="1" stop-color="#8B6E2A" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="sparkLineH" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#8B6E2A"/>
+              <stop offset="0.5" stop-color="#F5E2A5"/>
+              <stop offset="1" stop-color="#DDB962"/>
+            </linearGradient>
+            <filter id="goldGlow" x="-20%" y="-50%" width="140%" height="200%">
+              <feGaussianBlur stdDeviation="3.5"/>
+            </filter>
+            <radialGradient id="bgChartGold" cx="50%" cy="40%" r="60%">
+              <stop offset="0" stop-color="#FBEFC9" stop-opacity="0.10"/>
+              <stop offset="1" stop-color="#FBEFC9" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="donutGold" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#F5E2A5"/>
+              <stop offset="1" stop-color="#8B6E2A"/>
+            </linearGradient>
+            <linearGradient id="donutSilver" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#F8F9FA"/>
+              <stop offset="1" stop-color="#5E6168"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="app" id="app">
+
+          <!-- ============ 01 ONBOARDING ============ -->
+          <section class="screen is-active" id="screen-onboarding">
+            <div class="onb">
+              <button class="onb-skip" data-go="screen-dashboard">Skip</button>
+
+              <div class="onb-top">
+                <div class="crest-mini-mark"></div>
+                AREKKAL · Vol. 01
+              </div>
+
+              <div class="onb-art">
+                <div class="coin-stage">
+                  <div class="coin-disc"><div class="coin-emblem">A</div></div>
+                  <div class="orbit-coin top">Ag</div>
+                  <div class="orbit-coin bot">24</div>
+                </div>
+              </div>
+
+              <div class="onb-content">
+                <div class="onb-eyebrow">Welcome</div>
+                <h1 class="onb-title">Gold <span class="amp">&amp;</span> <span class="gold">Silver,</span><br>Reserved.</h1>
+                <p class="onb-sub">Build your private reserve in pure 24K gold and 999 silver — insured, redeemable, and quietly yours.</p>
+                <div class="onb-dots">
+                  <span class="onb-dot is-active"></span>
+                  <span class="onb-dot"></span>
+                  <span class="onb-dot"></span>
+                </div>
+              </div>
+
+              <div class="onb-cta">
+                <button class="pill-gold" data-go="screen-dashboard">
+                  Open Your Vault
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E2206" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="onb-secondary">Already a member · <b data-go="screen-dashboard">Sign in</b></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 02 DASHBOARD (VAULT) ============ -->
+          <section class="screen" id="screen-dashboard">
+            <div class="hero-block">
+              <div class="app-header">
+                <div class="user-chip">
+                  <div class="avatar-ring">K</div>
+                  <div>
+                    <div class="greet-eyebrow">Good Afternoon</div>
+                    <div class="greet-name">Kate Wilson</div>
+                  </div>
+                </div>
+                <div class="header-icons">
+                  <div class="tier-chip">
+                    <div class="crown">
+                      <svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-1 11H4L3 8z"/></svg>
+                    </div>
+                    170 Pts
+                  </div>
+                  <button class="icon-btn bell">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2zM10 22a2 2 0 004 0"/></svg>
+                    <span class="dot"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="metal-toggle-wrap">
+                <div class="metal-toggle" id="metal-toggle">
+                  <button class="is-active" data-metal="gold">Gold</button>
+                  <button data-metal="silver">Silver</button>
+                </div>
+              </div>
+
+              <div class="balance-display">
+                <div class="balance-row">
+                  <svg class="sparkle s1" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <svg class="sparkle s2" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <svg class="sparkle s3" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <div class="metallic-gold balance-3d" id="balance-amount">24.600<sup>g</sup></div>
+                </div>
+                <div class="balance-aed" id="balance-aed"><span class="approx">≈</span>AED 6,602.64</div>
+              </div>
+
+              <!-- LUXURY BAR CHART -->
+              <div class="luxe-bars">
+                <div class="bars-row">
+                  <div class="bar" style="height: 48%"></div>
+                  <div class="bar" style="height: 62%"></div>
+                  <div class="bar" style="height: 32%"></div>
+                  <div class="bar" style="height: 44%"></div>
+                  <div class="bar gold" style="height: 86%"></div>
+                  <div class="bar" style="height: 36%"></div>
+                  <div class="bar" style="height: 54%"></div>
+                  <div class="bar" style="height: 70%"></div>
+                  <div class="bar" style="height: 92%"></div>
+                  <div class="bar-threshold"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="marble-surface">
+              <div class="rate-pill-luxe" data-go="screen-gold">
+                <div class="coin"><span>A</span></div>
+                <div class="content">
+                  <div class="top">Today's Gold Rate · <b>AED 268.40</b></div>
+                  <div class="pct"><span class="arrow-up"></span>+1.42% Today</div>
+                </div>
+                <div class="chevron">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+
+              <div class="section-head" style="padding-top: 8px; padding-bottom: 18px;">
+                <h3>Quick <em>Access</em></h3>
+                <a class="right-link" data-go="screen-portfolio">
+                  <span class="bell-mini">
+                    <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2z"/></svg>
+                  </span>
+                  Price alerts
+                </a>
+              </div>
+
+              <div class="qa-grid">
+                <div class="qa-card" data-go="screen-buy">
+                  <div class="qa-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="3"/><circle cx="15" cy="10" r="3"/><path d="M5 18a4 4 0 014-4M19 18a4 4 0 00-4-4"/></svg></div>
+                  <div><h4>Buy Gold</h4><p>From AED 10</p></div>
+                  <span class="qa-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <div class="qa-card" data-go="screen-buy">
+                  <div class="qa-icon silver"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="3"/><circle cx="15" cy="10" r="3"/><path d="M5 18a4 4 0 014-4M19 18a4 4 0 00-4-4"/></svg></div>
+                  <div><h4>Buy Silver</h4><p>From AED 5</p></div>
+                  <span class="qa-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <div class="qa-card" data-go="screen-gold">
+                  <div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5V3z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+                  <div><h4>Redeem</h4><p>Visit a branch</p></div>
+                  <span class="qa-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+                <div class="qa-card" data-go="screen-buy">
+                  <div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3z"/><path d="M12 12v9M3 12v9h18v-9M7 8c-2-3 2-5 3-2 1-3 5-1 3 2"/></svg></div>
+                  <div><h4>Gift Gold</h4><p>Send to anyone</p></div>
+                  <span class="qa-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+
+              <div class="wishlist-card">
+                <div class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A0B" stroke-width="1.7"><path d="M12 4l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 14l3 3-3 3-3-3z"/></svg></div>
+                <div class="meta"><h4>Jewellery Wishlist</h4><p>Save in gold, shop at Arekkal</p></div>
+                <div class="wl-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              </div>
+
+              <div class="section-head">
+                <h3>Recent <em>Activity</em></h3>
+                <a class="right-link">View all</a>
+              </div>
+
+              <div class="tx-list">
+                <div class="tx-row">
+                  <div class="tx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14m-7-7h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <div class="tx-meta"><div class="tx-title">Bought Gold</div><div class="tx-sub">May 22 · Auto-save plan</div></div>
+                  <div class="tx-amount"><div class="v up">+0.184g</div><div class="s">AED 50.00</div></div>
+                </div>
+                <div class="tx-row">
+                  <div class="tx-icon silver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14m-7-7h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <div class="tx-meta"><div class="tx-title">Bought Silver</div><div class="tx-sub">May 19 · Card · 4521</div></div>
+                  <div class="tx-amount"><div class="v up">+12.6g</div><div class="s">AED 38.10</div></div>
+                </div>
+                <div class="tx-row">
+                  <div class="tx-icon out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14m-7-7l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <div class="tx-meta"><div class="tx-title">Gifted Gold</div><div class="tx-sub">May 14 · To Reema A.</div></div>
+                  <div class="tx-amount"><div class="v dn">−0.500g</div><div class="s">AED 134.20</div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 03 GOLD HOLDINGS ============ -->
+          <section class="screen" id="screen-gold">
+            <div class="hero-block">
+              <div class="detail-header">
+                <button class="back-btn" data-go="screen-dashboard">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="detail-title">Gold <em>Holdings</em></div>
+                <button class="back-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg>
+                </button>
+              </div>
+
+              <div style="text-align: center; padding: 8px 0 6px; font-family: var(--sans); font-weight: 700; font-size: 10.5px; letter-spacing: 0.24em; color: rgba(221,185,98,0.85); text-transform: uppercase;">
+                24K · 999.9 fine
+              </div>
+
+              <div class="balance-display">
+                <div class="balance-row">
+                  <svg class="sparkle s1" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <svg class="sparkle s2" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <div class="metallic-gold balance-3d">24.600<sup>g</sup></div>
+                </div>
+                <div class="balance-aed"><span class="approx">≈</span>AED 6,602.64 &nbsp;·&nbsp; <span style="color: var(--g-200); font-weight: 700;">▲ 4.82%</span></div>
+              </div>
+
+              <!-- LUXURY BAR CHART -->
+              <div class="luxe-bars">
+                <div class="bars-row">
+                  <div class="bar" style="height: 44%"></div>
+                  <div class="bar" style="height: 58%"></div>
+                  <div class="bar" style="height: 30%"></div>
+                  <div class="bar" style="height: 50%"></div>
+                  <div class="bar gold" style="height: 88%"></div>
+                  <div class="bar" style="height: 34%"></div>
+                  <div class="bar" style="height: 52%"></div>
+                  <div class="bar" style="height: 66%"></div>
+                  <div class="bar" style="height: 90%"></div>
+                  <div class="bar-threshold"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="marble-surface">
+              <div class="rate-pill-luxe">
+                <div class="coin"><span>A</span></div>
+                <div class="content">
+                  <div class="top">Today's Gold Rate · <b>AED 268.40</b></div>
+                  <div class="pct"><span class="arrow-up"></span>+1.42% Today</div>
+                </div>
+                <div class="chevron">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+
+              <!-- Refined stat strip -->
+              <div class="stat-strip">
+                <div class="cell">
+                  <div class="k">Avg Buy</div>
+                  <div class="v">AED 256.18</div>
+                  <div class="s">cost basis</div>
+                </div>
+                <div class="cell">
+                  <div class="k">P / L</div>
+                  <div class="v gold">+318.14</div>
+                  <div class="s">AED · YTD</div>
+                </div>
+              </div>
+
+              <div class="cta-row">
+                <button class="pill-gold" data-go="screen-buy">
+                  Buy Gold
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2E2206" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                </button>
+                <button class="pill-out-marble" data-go="screen-buy">Sell Gold</button>
+              </div>
+
+              <div class="plan-card">
+                <div class="plan-eb">Heritage Plan · Active</div>
+                <h4>AED 250 / month <em>· Auto-save</em></h4>
+                <p>Next auto-purchase on <b>1 Jun 2026</b>. You'll accumulate ~0.93g of 24K gold this month.</p>
+                <div class="plan-progress"><div class="bar"></div></div>
+                <div class="plan-meta"><span>Month 6 / 12</span><span>62% complete</span></div>
+              </div>
+
+              <div class="section-head">
+                <h3>Recent <em>Transactions</em></h3>
+                <a class="right-link">View all</a>
+              </div>
+
+              <div class="tx-list">
+                <div class="tx-row">
+                  <div class="tx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14m-7-7h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <div class="tx-meta"><div class="tx-title">Auto-save · Heritage Plan</div><div class="tx-sub">May 22 · Bank transfer</div></div>
+                  <div class="tx-amount"><div class="v up">+0.184g</div><div class="s">AED 50.00</div></div>
+                </div>
+                <div class="tx-row">
+                  <div class="tx-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14m-7-7h14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <div class="tx-meta"><div class="tx-title">One-time purchase</div><div class="tx-sub">May 12 · Card · 4521</div></div>
+                  <div class="tx-amount"><div class="v up">+1.840g</div><div class="s">AED 500.00</div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 04 BUY/SELL ============ -->
+          <section class="screen" id="screen-buy">
+            <div class="hero-block" style="padding-bottom: 8px;">
+              <div class="detail-header">
+                <button class="back-btn" data-go="screen-dashboard">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="detail-title" id="buy-screen-title">Buy <em>Gold</em></div>
+                <button class="back-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+
+              <div style="text-align: center; padding: 8px 0 6px; font-family: var(--sans); font-weight: 700; font-size: 10.5px; letter-spacing: 0.24em; color: rgba(221,185,98,0.85); text-transform: uppercase;">
+                Amount to Reserve
+              </div>
+
+              <div class="balance-display" style="padding-top: 0;">
+                <div class="balance-row">
+                  <svg class="sparkle s1" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <svg class="sparkle s2" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <div class="metallic-gold balance-3d" style="font-size: 68px;">
+                    <span style="font-size: 28px; opacity: 0.7;">AED&nbsp;</span><span id="buy-amount">500</span>
+                  </div>
+                </div>
+                <div class="balance-aed">≈ <span style="color: var(--g-200); font-weight: 700;" id="buy-grams">1.863 g</span> of 24K gold</div>
+              </div>
+
+              <div class="hero-horizon">
+                <svg viewBox="0 0 390 100" preserveAspectRatio="none">
+                  <path d="M0,82 C20,80 35,84 60,76 C85,68 100,74 125,66 C150,58 170,62 200,50 C230,38 260,48 285,34 C310,22 340,28 390,16 L390,100 L0,100 Z" fill="url(#sparkAreaH)"/>
+                  <path d="M0,82 C20,80 35,84 60,76 C85,68 100,74 125,66 C150,58 170,62 200,50 C230,38 260,48 285,34 C310,22 340,28 390,16"
+                        stroke="url(#sparkLineH)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+                        filter="drop-shadow(0 2px 4px rgba(221,185,98,0.5))"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="marble-surface" style="padding-top: 12px;">
+              <div class="buy-wrap">
+                <div class="metal-segments" id="buy-metal-seg">
+                  <button class="is-active" data-metal="gold"><span class="dot-g"></span> 24K Gold</button>
+                  <button data-metal="silver"><span class="dot-s"></span> 999 Silver</button>
+                </div>
+
+                <div class="quick-amounts" id="quick-amounts">
+                  <button data-amt="100"><span class="a">100</span><span class="b">AED</span></button>
+                  <button data-amt="250"><span class="a">250</span><span class="b">AED</span></button>
+                  <button class="is-active" data-amt="500"><span class="a">500</span><span class="b">AED</span></button>
+                  <button data-amt="1000"><span class="a">1,000</span><span class="b">AED</span></button>
+                </div>
+
+                <div class="summary-card">
+                  <div class="sum-row"><span class="k">Live rate (24K)</span><span class="v">AED 268.40 / g</span></div>
+                  <div class="sum-row"><span class="k">Gold to receive</span><span class="v" id="sum-grams">1.863 g</span></div>
+                  <div class="sum-row"><span class="k">Processing fee</span><span class="v">AED 0.00</span></div>
+                  <div class="sum-row total"><span class="k">Total payable</span><span class="v" id="sum-total">AED 500.00</span></div>
+                </div>
+
+                <div class="method-card">
+                  <div class="badge">VISA</div>
+                  <div class="meta"><div class="nm">Visa Debit · 4521</div><div class="sb">Emirates NBD · Primary</div></div>
+                  <a class="change">Change</a>
+                </div>
+
+                <button class="pill-gold" data-go="screen-portfolio">
+                  Confirm Purchase
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2E2206" stroke-width="2.4"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+
+                <div class="security-note">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 3v6c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V6l8-3Z"/></svg>
+                  Insured by Lloyd's · Audited Vault · 256-bit TLS
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 05 PORTFOLIO ============ -->
+          <section class="screen" id="screen-portfolio">
+            <div class="hero-block">
+              <div class="detail-header">
+                <button class="back-btn" data-go="screen-dashboard">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="detail-title"><em>Portfolio</em></div>
+                <button class="back-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+
+              <div style="text-align: center; padding: 8px 0 6px; font-family: var(--sans); font-weight: 700; font-size: 10.5px; letter-spacing: 0.24em; color: rgba(221,185,98,0.85); text-transform: uppercase;">
+                Total Portfolio · Live
+              </div>
+
+              <div class="balance-display">
+                <div class="balance-row">
+                  <svg class="sparkle s1" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <svg class="sparkle s3" viewBox="0 0 24 24" fill="#FBEFC9"><path d="M12 2l1.8 7L21 12l-7.2 3L12 22l-1.8-7L3 12l7.2-3z"/></svg>
+                  <div class="metallic-gold balance-3d" style="font-size: 60px;">
+                    <span style="font-size: 26px; opacity: 0.7;">AED&nbsp;</span>8,194<span style="font-size: 26px; opacity: 0.7;">.30</span>
+                  </div>
+                </div>
+                <div class="balance-aed"><span style="color: var(--g-200); font-weight: 700;">▲ +AED 374.18 · +4.78%</span> · since inception</div>
+              </div>
+
+              <div class="hero-horizon">
+                <svg viewBox="0 0 390 100" preserveAspectRatio="none">
+                  <path d="M0,84 C25,78 50,86 80,66 C110,48 140,58 170,44 C200,30 230,40 260,22 C290,8 320,12 390,4 L390,100 L0,100 Z" fill="url(#sparkAreaH)"/>
+                  <path d="M0,84 C25,78 50,86 80,66 C110,48 140,58 170,44 C200,30 230,40 260,22 C290,8 320,12 390,4"
+                        stroke="url(#sparkLineH)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+                        filter="drop-shadow(0 2px 4px rgba(221,185,98,0.5))"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="marble-surface">
+              <div class="alloc-card">
+                <div class="alloc-head">
+                  <h3>Asset <em>Allocation</em></h3>
+                  <span class="manage">Manage</span>
+                </div>
+                <div class="alloc-body">
+                  <div class="alloc-donut">
+                    <svg viewBox="0 0 42 42">
+                      <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="rgba(139,110,42,0.08)" stroke-width="3.5"/>
+                      <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="url(#donutGold)" stroke-width="4.5" stroke-dasharray="80 100" stroke-dashoffset="25" transform="rotate(-90 21 21)" stroke-linecap="butt"/>
+                      <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="url(#donutSilver)" stroke-width="4.5" stroke-dasharray="20 100" stroke-dashoffset="-55" transform="rotate(-90 21 21)" stroke-linecap="butt"/>
+                    </svg>
+                    <div class="center"><b>2</b><small>Metals</small></div>
+                  </div>
+                  <div class="legend">
+                    <div class="legend-item"><span class="sw"></span><span class="nm">Gold · 24K</span><span class="vl">6,602</span><span class="pct">80%</span></div>
+                    <div class="legend-item"><span class="sw silver"></span><span class="nm">Silver · 999</span><span class="vl">1,592</span><span class="pct">20%</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Portfolio growth chart (luxury treatment) -->
+              <div class="growth-card">
+                <div class="growth-head">
+                  <div>
+                    <div class="lbl">Growth · YTD</div>
+                    <div class="vl">+AED 374.18</div>
+                    <div class="ch">▲ +4.78%</div>
+                  </div>
+                  <div class="range-toggle-luxe">
+                    <button>1M</button>
+                    <button>3M</button>
+                    <button>6M</button>
+                    <button class="is-active">YTD</button>
+                    <button>1Y</button>
+                  </div>
+                </div>
+                <div class="chart-canvas" style="height: 160px;">
+                  <svg class="chart-svg" viewBox="0 0 320 160" preserveAspectRatio="none">
+                    <rect width="320" height="160" fill="url(#bgChartGold)"/>
+                    <g stroke="rgba(139,110,42,0.10)" stroke-dasharray="3 6">
+                      <line x1="0" x2="320" y1="40"  y2="40"/>
+                      <line x1="0" x2="320" y1="80"  y2="80"/>
+                      <line x1="0" x2="320" y1="120" y2="120"/>
+                    </g>
+                    <path d="M0,128 C25,122 50,128 80,108 C110,88 140,100 170,82 C200,64 230,76 260,52 C285,32 305,38 320,24 L320,160 L0,160 Z" fill="url(#goldAreaShared)"/>
+                    <path d="M0,128 C25,122 50,128 80,108 C110,88 140,100 170,82 C200,64 230,76 260,52 C285,32 305,38 320,24" stroke="#DDB962" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#goldGlow)" opacity="0.5"/>
+                    <path d="M0,128 C25,122 50,128 80,108 C110,88 140,100 170,82 C200,64 230,76 260,52 C285,32 305,38 320,24" stroke="url(#goldLineShared)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M0,132 C25,128 50,132 80,122 C110,112 140,118 170,110 C200,102 230,108 260,98 C285,92 305,96 320,88" stroke="#8B8A85" stroke-width="1.3" fill="none" stroke-dasharray="3 4" opacity="0.55" stroke-linecap="round"/>
+                    <g transform="translate(320, 24)">
+                      <circle r="12" fill="rgba(221,185,98,0.12)"/>
+                      <circle r="7" fill="rgba(221,185,98,0.28)"/>
+                      <circle r="5" fill="#DDB962" stroke="#FFFFFF" stroke-width="1.6"/>
+                    </g>
+                  </svg>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-family: var(--sans); font-weight: 500; font-size: 11px; color: var(--m-muted); padding: 8px 2px 0; position: relative; z-index: 2;">
+                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span>
+                </div>
+                <div style="display:flex; gap:18px; justify-content:center; padding: 10px 0 0; font-family: var(--sans); font-weight: 500; font-size: 11.5px; color: var(--m-muted); position: relative; z-index: 2;">
+                  <span><span style="display:inline-block;width:14px;height:2px;background:linear-gradient(90deg,#8B6E2A,#DDB962);vertical-align:middle;margin-right:6px;border-radius:2px;"></span>Portfolio</span>
+                  <span><span style="display:inline-block;width:14px;border-top:1.5px dashed #8B8A85;vertical-align:middle;margin-right:6px;"></span>Benchmark</span>
+                </div>
+              </div>
+
+              <div class="perf-grid">
+                <div class="perf-cell"><div class="k">Best Month</div><div class="v gold">+AED 142</div><div class="s">March 2026</div></div>
+                <div class="perf-cell"><div class="k">Avg Monthly</div><div class="v">+74.83</div><div class="s">AED · 5-month</div></div>
+              </div>
+
+              <div class="section-head">
+                <h3>Your <em>Holdings</em></h3>
+                <a class="right-link" data-go="screen-gold">Manage</a>
+              </div>
+
+              <div class="holding-rows">
+                <div class="h-row" data-go="screen-gold">
+                  <div class="glyph">Au</div>
+                  <div class="meta"><div class="nm">Gold <em>· 24K</em></div><div class="sb">24.600 g · live AED 268.40/g</div></div>
+                  <div class="pr"><div class="v">AED 6,602</div><div class="d">▲ +4.82%</div></div>
+                </div>
+                <div class="h-row">
+                  <div class="glyph silver">Ag</div>
+                  <div class="meta"><div class="nm">Silver <em>· 999</em></div><div class="sb">528 g · live AED 3.02/g</div></div>
+                  <div class="pr"><div class="v">AED 1,592</div><div class="d">▲ +2.14%</div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div><!-- /.app -->
+
+        <!-- Floating tab bar -->
+        <nav class="tabbar" id="tabbar">
+          <button class="tab is-active" data-target="screen-dashboard">
+            <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="tab" data-target="screen-gold">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="3"/><circle cx="15" cy="10" r="3"/><path d="M5 18a4 4 0 014-4M19 18a4 4 0 00-4-4"/></svg>
+            <span>Holdings</span>
+          </button>
+          <button class="tab" data-target="screen-portfolio">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8L12 2Z"/></svg>
+            <span>Rewards</span>
+          </button>
+          <button class="tab" data-target="screen-onboarding">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+      </div><!-- /.phone-screen -->
+    </div><!-- /.phone -->
+  </div><!-- /.phone-wrap -->
+
+  <!-- =========================== INSPECTOR =========================== -->
+  <aside>
+    <div class="inspector">
+      <div class="eyebrow-block">Vol. 04 — System</div>
+      <h3>Silk, <em>Marble &amp; Gold</em></h3>
+      <p class="lede">A clean modern luxury system — Source Sans Pro carries the entire app; silk navy hero meets marble surface; metallic gold appears with restraint. Premium fintech, jewelry-grade craft.</p>
+
+      <div class="color-grid">
+        <div class="sw sw-silk"><div class="nm">Silk Navy</div><div class="hx">02152B</div></div>
+        <div class="sw sw-deep"><div class="nm">Royal</div><div class="hx">0A3D6E</div></div>
+        <div class="sw sw-gold"><div class="nm">Reserve</div><div class="hx">B58A35</div></div>
+        <div class="sw sw-marble"><div class="nm">Marble</div><div class="hx">F5F2EA</div></div>
+        <div class="sw sw-ivory"><div class="nm">Ivory</div><div class="hx">FCFBF8</div></div>
+        <div class="sw sw-stone"><div class="nm">Stone</div><div class="hx">888679</div></div>
+      </div>
+
+      <div class="type-block">
+        <div class="display">Source <em>Sans Pro</em></div>
+        <div class="meta-sample">Sans 3 · 200–900 · italics</div>
+        <div class="body-sample">Adobe's open-source neo-grotesque sans designed for UI — clean, modern, premium, with excellent screen readability at every weight.</div>
+      </div>
+
+      <div class="token-list">
+        <div class="tk-row"><span>Chart curve</span><b>Cubic bezier</b></div>
+        <div class="tk-row"><span>Chart glow</span><b>3.5px blur · 55%</b></div>
+        <div class="tk-row"><span>Insight card</span><b>Glass · blur 18px</b></div>
+        <div class="tk-row"><span>Data marker</span><b>Diamond · gold</b></div>
+        <div class="tk-row"><span>Live dot pulse</span><b>2.2s loop</b></div>
+        <div class="tk-row"><span>Display weight</span><b>800 / 900</b></div>
+      </div>
+
+      <div class="ornament">
+        <span class="line"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/></svg>
+        <span class="line"></span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+const SCREENS = ['screen-onboarding','screen-dashboard','screen-gold','screen-buy','screen-portfolio'];
+
+function showScreen(id) {
+  if (!SCREENS.includes(id)) return;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('is-active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('is-active');
+  document.querySelectorAll('.screen-item').forEach(i => i.classList.toggle('is-active', i.dataset.target === id));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('is-active', t.dataset.target === id));
+  const app = document.getElementById('app');
+  if (app) app.scrollTop = 0;
+}
+
+document.querySelectorAll('.screen-item').forEach(item => {
+  item.addEventListener('click', () => showScreen(item.dataset.target));
+});
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => showScreen(t.dataset.target));
+});
+document.addEventListener('click', e => {
+  const target = e.target.closest('[data-go]');
+  if (target) { e.preventDefault(); showScreen(target.dataset.go); }
+});
+
+// Metal toggle
+const metalToggle = document.getElementById('metal-toggle');
+const balanceAmount = document.getElementById('balance-amount');
+const balanceAed = document.getElementById('balance-aed');
+if (metalToggle) {
+  const heroBlock = metalToggle.closest('.hero-block');
+  metalToggle.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      metalToggle.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      if (btn.dataset.metal === 'gold') {
+        balanceAmount.innerHTML = '24.600<sup>g</sup>';
+        balanceAed.innerHTML = '<span class="approx">≈</span>AED 6,602.64';
+        if (heroBlock) heroBlock.classList.remove('is-silver-mode');
+      } else {
+        balanceAmount.innerHTML = '528.0<sup>g</sup>';
+        balanceAed.innerHTML = '<span class="approx">≈</span>AED 1,592.16';
+        if (heroBlock) heroBlock.classList.add('is-silver-mode');
+      }
+    });
+  });
+}
+
+// Buy/Sell
+const buyAmount = document.getElementById('buy-amount');
+const buyGrams = document.getElementById('buy-grams');
+const sumGrams = document.getElementById('sum-grams');
+const sumTotal = document.getElementById('sum-total');
+const buyTitle = document.getElementById('buy-screen-title');
+const quickAmounts = document.getElementById('quick-amounts');
+const buyMetalSeg = document.getElementById('buy-metal-seg');
+const RATES = { gold: 268.40, silver: 3.02 };
+let currentMetal = 'gold';
+let currentAmt = 500;
+
+function recalcBuy() {
+  const rate = RATES[currentMetal];
+  const grams = currentAmt / rate;
+  buyAmount.textContent = currentAmt.toLocaleString();
+  buyGrams.textContent = grams.toFixed(3) + ' g';
+  sumGrams.textContent = grams.toFixed(3) + ' g';
+  sumTotal.textContent = 'AED ' + currentAmt.toFixed(2);
+  buyTitle.innerHTML = currentMetal === 'gold' ? 'Buy <em>Gold</em>' : 'Buy <em>Silver</em>';
+}
+if (quickAmounts) {
+  quickAmounts.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      quickAmounts.querySelectorAll('button').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      currentAmt = parseInt(b.dataset.amt, 10);
+      recalcBuy();
+    });
+  });
+}
+if (buyMetalSeg) {
+  buyMetalSeg.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      buyMetalSeg.querySelectorAll('button').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      currentMetal = b.dataset.metal;
+      recalcBuy();
+    });
+  });
+}
+
+showScreen('screen-onboarding');
+</script>
+
+</body>
+</html>
